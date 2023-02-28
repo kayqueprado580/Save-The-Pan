@@ -44,11 +44,6 @@ public class Life : MonoBehaviour
 		}
 	}
 
-	public bool GetRecovery()
-	{
-		return recovery;
-	}
-
 	public void TakeDamage(int damage)
 	{
 		if(recovery){

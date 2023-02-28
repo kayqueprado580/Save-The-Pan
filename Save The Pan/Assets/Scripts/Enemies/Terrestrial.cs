@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Terrestrial : Enemy
 {
-
 	public GameObject attackPrefab;
 	public Transform pointForTrigger;
 	public float throwTime;
@@ -12,7 +11,7 @@ public class Terrestrial : Enemy
 
 	void Start()
 	{
-		Destroy(this.gameObject, 30f);
+		Destroy(this.gameObject, 10f);
 	}
 	
 	void Update()
@@ -23,6 +22,8 @@ public class Terrestrial : Enemy
 			SpawnBomb();
 			throwCount = 0f;
 		}
+
+		DestroyAfterCam();
 	}
 
 	private void SpawnBomb()

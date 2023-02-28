@@ -6,8 +6,8 @@ public class SpawnPlatform : MonoBehaviour
 {
 
 	public List<GameObject> platforms = new List<GameObject>();
+	public Transform[] currentSpawnPointsPlatform;
 	public float eixoY;
-	
 	private List<Transform> currentPlatforms = new List<Transform>();
 	private Transform player;
 	private Transform currentPlatformsPoint;
@@ -25,7 +25,8 @@ public class SpawnPlatform : MonoBehaviour
 			offset +=25f;
 		}
 
-		currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().finalPoint;
+		currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
+		currentSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
 	}
 
 	void Update()
@@ -45,24 +46,14 @@ public class SpawnPlatform : MonoBehaviour
 			{
 				platformIndex = 0;
 			}
-			currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().finalPoint;
+			currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
+			currentSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
 		}
 	}
 
-	public void Recycle(GameObject platform)
+	private void Recycle(GameObject platform)
 	{
 		platform.transform.position = new Vector2(offset, eixoY);
-
-		if(platform.GetComponent<Platform>().spawnObstacles != null)
-		{
-			platform.GetComponent<Platform>().spawnObstacles.Spawn();
-		}
-
-		if(platform.GetComponent<Platform>().spawnEnemyTerrestrial != null)
-		{
-			platform.GetComponent<Platform>().spawnEnemyTerrestrial.Spawn();
-		}
-
 		offset +=25f; 
 	}
 }

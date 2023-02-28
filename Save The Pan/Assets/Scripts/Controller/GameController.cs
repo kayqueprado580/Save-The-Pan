@@ -19,13 +19,20 @@ public class GameController : MonoBehaviour
 		UIController.instance.UpdateScore((int)score);
 	}
 
+	public void IncreaseScoreAfterEnemyDie()
+	{
+		score += 3f;
+	}
+
 	public void IncreaseLife()
 	{
 		life++;
+		score += 3f;
 	}
 
 	public void IncreasePanDollar()
 	{
 		panDollar++;
+		score += 10f;
 	}
 }

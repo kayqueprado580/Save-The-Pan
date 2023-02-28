@@ -7,6 +7,13 @@ public class Enemy : MonoBehaviour
 	public int health;
 	public int damage;
 
+	private Transform positionCamera;
+
+	void Awake()
+	{
+		positionCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Transform>();
+	}
+
 	public virtual void ApplyDamage(int auxDamage)
 	{
 		health -= auxDamage;
@@ -15,13 +22,23 @@ public class Enemy : MonoBehaviour
 		{
 			Debug.Log("Enemy Died");
 			Destroy(gameObject);
+			GameController.instance.IncreaseScoreAfterEnemyDie();
 		}
+	}
+
+	public void DestroyAfterCam()
+	{
+		if(Vector2.Distance(transform.position, positionCamera.position) > 20)
+		Destroy(gameObject);
 	}
 
 	public void ApplyDamagePlayer(Collider2D collision)
 	{
 		if(collision.CompareTag("Player"))
-		collision.GetComponent<Life>().TakeDamage(damage);
+		{
+			collision.GetComponent<Life>().TakeDamage(damage);
+			Destroy(gameObject);
+		}
 	}
 
 	public void AttackCollision(Collider2D collision)

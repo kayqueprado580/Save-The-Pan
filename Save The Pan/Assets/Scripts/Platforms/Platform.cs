@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Platform : MonoBehaviour
 {
-	public SpawnObstacles spawnObstacles;
-	public TerrestrialSpawn spawnEnemyTerrestrial;
-	public Transform finalPoint;
+	public Transform endPoint;
+	public Transform[] pointsForSpawn;
 }

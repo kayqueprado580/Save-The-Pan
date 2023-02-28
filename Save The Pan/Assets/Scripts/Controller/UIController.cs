@@ -8,22 +8,17 @@ public class UIController : MonoBehaviour
 {
 	public static UIController instance;
 
+	[Header("Mechanic Health")]
+	public int health, heartsCount;
+	[SerializeField] private Image[] hearts;
+	[SerializeField] private Sprite heart, noHeart;
+
 	[Header("Score Points")]
 	[SerializeField] private TextMeshProUGUI scoreText;
-
-	[Header("Mechanic Health")]
-	public Image[] hearts;
-	public Sprite heart, noHeart;
-	public int health, heartsCount;
 
 	void Awake()
 	{
 		instance = this;
-	}
-
-	void Start()
-	{
-
 	}
 
 	void Update()

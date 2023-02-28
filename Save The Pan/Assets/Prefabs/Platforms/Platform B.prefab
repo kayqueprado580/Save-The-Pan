@@ -24,7 +24,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 80136230479450255}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3, y: 0.7, z: 0}
+  m_LocalPosition: {x: 0.429, y: 0.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -55,7 +55,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413438926733080562}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalPosition: {x: 0.303, y: 0.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -72,7 +72,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6151394149556262617}
   m_Layer: 3
-  m_Name: Final Point
+  m_Name: End Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102,7 +102,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4322841229457886905}
-  - component: {fileID: 7377691633215552280}
   m_Layer: 0
   m_Name: Spawn
   m_TagString: Untagged
@@ -129,24 +128,6 @@ Transform:
   m_Father: {fileID: 4107632529162525733}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7377691633215552280
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3687724705344012443}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64b37222564cd2947b37a260b7632774, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  terrestrialEnemyPrefab: {fileID: 7658532411091647774, guid: 961054e6148128644b93462611d50015, type: 3}
-  points:
-  - {fileID: 7994433514934609598}
-  - {fileID: 1472444164351637413}
-  - {fileID: 5595928164423614418}
-  - {fileID: 2704158267524097960}
 --- !u!1 &5303130493210738155
 GameObject:
   m_ObjectHideFlags: 0
@@ -160,7 +141,7 @@ GameObject:
   - component: {fileID: 8724534635496398453}
   - component: {fileID: 1859953002568491440}
   m_Layer: 3
-  m_Name: Platform B Enemies
+  m_Name: Platform B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -223,7 +204,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
@@ -273,9 +254,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ace3b0d65f8ccc44eb18272f33d5ce82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnObstacles: {fileID: 0}
-  spawnEnemyTerrestrial: {fileID: 7377691633215552280}
-  finalPoint: {fileID: 6151394149556262617}
+  endPoint: {fileID: 6151394149556262617}
+  pointsForSpawn:
+  - {fileID: 7994433514934609598}
+  - {fileID: 1472444164351637413}
+  - {fileID: 5595928164423614418}
+  - {fileID: 2704158267524097960}
 --- !u!1 &5643872616249758794
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,7 +284,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5643872616249758794}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.15, y: 0.7, z: 0}
+  m_LocalPosition: {x: 0.204, y: 0.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -331,7 +315,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8698071824202209221}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.45, y: 0.7, z: 0}
+  m_LocalPosition: {x: 0.05, y: 0.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -6,6 +6,7 @@ public class Enemy : MonoBehaviour
 {
 	public int health;
 	public int damage;
+	public float valueDistanceForDestroy;
 
 	private Transform positionCamera;
 
@@ -28,7 +29,7 @@ public class Enemy : MonoBehaviour
 
 	public void DestroyAfterCam()
 	{
-		if(Vector2.Distance(transform.position, positionCamera.position) > 20)
+		if(Vector2.Distance(transform.position, positionCamera.position) > valueDistanceForDestroy)
 		Destroy(gameObject);
 	}
 

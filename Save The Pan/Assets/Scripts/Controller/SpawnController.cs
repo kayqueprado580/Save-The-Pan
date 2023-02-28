@@ -8,11 +8,13 @@ public class SpawnController : MonoBehaviour
 	public static SpawnController instance;
 
 	public float timeRespawnEnemy;
-	private float timeRespawnEnemyBase;
 
 	private GameObject objEnemy;
 	private TerrestrialSpawn terrestrialSpawn;
 	private SpawnPlatform platformSpawn;
+	private Transform positionPlayer;
+
+	private float timeRespawnEnemyBase;
 
 	void Awake()
 	{
@@ -24,24 +26,27 @@ public class SpawnController : MonoBehaviour
 		timeRespawnEnemyBase = timeRespawnEnemy;
 		terrestrialSpawn = GetComponent<TerrestrialSpawn>();
 		platformSpawn = GetComponent<SpawnPlatform>();
+
 	}
 
 	void Update()
 	{
-		terrestrialSpawn.points = platformSpawn.currentSpawnPointsPlatform;
-
 		if(objEnemy == null)
-		timeRespawnEnemy -= Time.deltaTime;
-		
+		{
+			timeRespawnEnemy -= Time.deltaTime;
+		}
+
 		if(timeRespawnEnemy < 0)
-		SpawnEnemy();
+		{
+			SpawnEnemy();
+		}
 		
 	}
 
-
 	private void SpawnEnemy()
 	{
-		objEnemy = terrestrialSpawn.SpawnEnemyTerrestrial();
+		int posKey = Random.Range(0, platformSpawn.nextSpawnPointsPlatform.Length);
+		objEnemy = terrestrialSpawn.SpawnEnemyTerrestrial(platformSpawn.nextSpawnPointsPlatform[posKey]);
 		timeRespawnEnemy = timeRespawnEnemyBase;
 	}
 }

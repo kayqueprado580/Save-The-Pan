@@ -6,9 +6,10 @@ public class SpawnPlatform : MonoBehaviour
 {
 
 	public List<GameObject> platforms = new List<GameObject>();
-	public Transform[] currentSpawnPointsPlatform;
+	public Transform[] nextSpawnPointsPlatform;
 	public float eixoY;
 	private List<Transform> currentPlatforms = new List<Transform>();
+	// private Transform[] nextSpawnPointPlatformAux;
 	private Transform player;
 	private Transform currentPlatformsPoint;
 	private int platformIndex;
@@ -26,7 +27,7 @@ public class SpawnPlatform : MonoBehaviour
 		}
 
 		currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
-		currentSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
+		nextSpawnPointsPlatform = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawn;
 	}
 
 	void Update()
@@ -46,8 +47,18 @@ public class SpawnPlatform : MonoBehaviour
 			{
 				platformIndex = 0;
 			}
+
 			currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
-			currentSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
+
+			try
+			{
+				nextSpawnPointsPlatform = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawn;
+			}
+			catch
+			{
+				nextSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
+			}
+			
 		}
 	}
 

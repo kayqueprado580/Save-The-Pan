@@ -5,14 +5,12 @@ using UnityEngine;
 public class TerrestrialSpawn : MonoBehaviour
 {
 	public GameObject terrestrialEnemyPrefab;
-	public Transform[] points;
-
-	public GameObject SpawnEnemyTerrestrial()
+	
+	public GameObject SpawnEnemyTerrestrial(Transform pointSpawn)
 	{
-		int key = Random.Range(0, points.Length);
-
-		GameObject obj = Instantiate(terrestrialEnemyPrefab, points[key].position, points[key].rotation);
-
+		GameObject obj = Instantiate(terrestrialEnemyPrefab, pointSpawn.position, pointSpawn.rotation);
 		return obj;
 	}
+
+
 }

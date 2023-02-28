@@ -162,15 +162,15 @@ MonoBehaviour:
     y: 0
     width: 1183
     height: 687
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 221}
+  m_MaxSize: {x: 4001, y: 4021}
   m_ActualView: {fileID: 5}
   m_Panes:
   - {fileID: 5}
   - {fileID: 6}
   - {fileID: 7}
   m_Selected: 0
-  m_LastSelected: 0
+  m_LastSelected: 1
 --- !u!114 &5
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -302,7 +302,7 @@ MonoBehaviour:
       containerId: overlay-container--right
       floating: 0
       collapsed: 0
-      displayed: 1
+      displayed: 0
       snapOffset: {x: 0, y: 0}
       snapOffsetDelta: {x: 0, y: 0}
       snapCorner: 0
@@ -418,9 +418,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: 182.49883, y: 2.905732, z: -0.22471796}
+    m_Target: {x: -3.1935706, y: 2.0517106, z: -0.06633414}
     speed: 2
-    m_Value: {x: 182.49883, y: 2.905732, z: -0.22471796}
+    m_Value: {x: -3.1935706, y: 2.0517106, z: -0.06633414}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -471,9 +471,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 23.185928
+    m_Target: 7.347546
     speed: 2
-    m_Value: 23.185928
+    m_Value: 7.347546
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -518,10 +518,10 @@ MonoBehaviour:
     m_Tooltip: 
   m_Pos:
     serializedVersion: 2
-    x: 430
+    x: 0
     y: 73
-    width: 1008
-    height: 645
+    width: 1182
+    height: 666
   m_ViewDataDictionary: {fileID: 0}
   m_OverlayCanvas:
     m_LastAppliedPresetName: Default
@@ -553,17 +553,17 @@ MonoBehaviour:
     m_Tooltip: 
   m_Pos:
     serializedVersion: 2
-    x: 430
+    x: 0
     y: 73
-    width: 1008
-    height: 645
+    width: 1182
+    height: 666
   m_ViewDataDictionary: {fileID: 0}
   m_OverlayCanvas:
     m_LastAppliedPresetName: Default
     m_SaveData: []
   m_ViewTransforms:
     m_KeySerializationHelper:
-    - {fileID: 7954945447579285758, guid: 3f7dfc2c4c7bf9644a330d7a1cc920c7, type: 2}
+    - {fileID: 1669384673782961924, guid: c5e7a5d7322c46448b9eac01e7165b81, type: 2}
     m_ValueSerializationHelper:
     - e00: 1
       e01: 0
@@ -582,9 +582,9 @@ MonoBehaviour:
       e32: 0
       e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: 3f7dfc2c4c7bf9644a330d7a1cc920c7, type: 2}
+  m_AnimatorController: {fileID: 9100000, guid: c5e7a5d7322c46448b9eac01e7165b81, type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: 7954945447579285758, guid: 3f7dfc2c4c7bf9644a330d7a1cc920c7, type: 2}
+  - m_Target: {fileID: 1669384673782961924, guid: c5e7a5d7322c46448b9eac01e7165b81, type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}
@@ -695,17 +695,17 @@ MonoBehaviour:
     m_Tooltip: 
   m_Pos:
     serializedVersion: 2
-    x: 460
-    y: 761
-    width: 801
-    height: 248
+    x: 431
+    y: 760
+    width: 750
+    height: 249
   m_ViewDataDictionary: {fileID: 0}
   m_OverlayCanvas:
     m_LastAppliedPresetName: Default
     m_SaveData: []
   m_LockTracker:
     m_IsLocked: 0
-  m_LastSelectedObjectID: 24452
+  m_LastSelectedObjectID: -17062
 --- !u!114 &12
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -758,7 +758,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 200}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 53521
+  controlID: 10818
 --- !u!114 &14
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -778,8 +778,8 @@ MonoBehaviour:
     y: 0
     width: 368
     height: 638
-  m_MinSize: {x: 202, y: 221}
-  m_MaxSize: {x: 4002, y: 4021}
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 15}
   m_Panes:
   - {fileID: 15}
@@ -816,9 +816,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 7a5f0000
-      m_LastClickedID: 24442
-      m_ExpandedIDs: 1210ffffc610ffff5056ffff5e56ffff3a96ffff4896ffff1e9bffff2c9bffffcef9ffff28fbffff7a5f0000845f0000
+      m_SelectedIDs: 089fffff
+      m_LastClickedID: -24824
+      m_ExpandedIDs: b6bcfffff6bcffff28fbffffc25f0000f05f000020600000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -909,22 +909,23 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scripts/Camera
+    - Assets/Prefabs/Itens
     m_Globs: []
     m_OriginalText: 
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Scripts/Camera
+  - Assets/Prefabs/Itens
   m_LastFoldersGridSize: 16
-  m_LastProjectPath: D:\Projects Unity Games\Github\Save The Pan
+  m_LastProjectPath: D:\Projects Unity Games\Github\Mobile\Save-The-Pan\Save The
+    Pan
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 10}
-    m_SelectedIDs: f65f0000
-    m_LastClickedID: 24566
-    m_ExpandedIDs: 00000000da5f0000dc5f0000de5f0000e05f0000e25f0000e45f0000f45f000006600000226000000878000064780000928c0000
+    scrollPos: {x: 0, y: 31}
+    m_SelectedIDs: 72610000
+    m_LastClickedID: 24946
+    m_ExpandedIDs: 000000004461000046610000486100004a6100004c6100004e610000526100005461000056610000586100006a6100004a80000068800000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -952,7 +953,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000da5f0000dc5f0000de5f0000e05f0000e25f0000e45f000006600000226000000878000064780000928c0000
+    m_ExpandedIDs: 000000004461000046610000486100004a6100004c6100004e610000526100005461000056610000586100004a80000068800000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -977,24 +978,24 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: 7a5f0000
-    m_LastClickedInstanceID: 24442
+    m_SelectedInstanceIDs: 089fffff
+    m_LastClickedInstanceID: -24824
     m_HadKeyboardFocusLastEvent: 1
-    m_ExpandedInstanceIDs: c6230000bc630000fe680000e6b00000e2b0000052b100004ab100004eb1000044900000ca7a010058660000e866000000000000de990000b4a600002cab0000b0610000ae610000ac610000fc70000002710000f2700000de630000
+    m_ExpandedInstanceIDs: c6230000bc630000fe680000e6b00000e2b0000052b100004ab100004eb1000044900000ca7a010058660000e866000000000000de990000b4a600002cab0000b0610000ae610000ac610000fc70000002710000f2700000de6300006061000070800000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
-      m_Name: CameraShaker
-      m_OriginalName: CameraShaker
+      m_Name: 
+      m_OriginalName: 
       m_EditFieldRect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 0
         height: 0
-      m_UserData: 36616
+      m_UserData: 0
       m_IsWaitingForDelay: 0
       m_IsRenaming: 0
-      m_OriginalEventType: 0
+      m_OriginalEventType: 11
       m_IsRenamingFilename: 1
       m_ClientGUIView: {fileID: 16}
     m_CreateAssetUtility:

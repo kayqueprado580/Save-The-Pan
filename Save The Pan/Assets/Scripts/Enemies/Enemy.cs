@@ -26,11 +26,11 @@ public class Enemy : MonoBehaviour
 
 	public void AttackCollision(Collider2D collision)
 	{
-		// if(collision.CompareTag("Attack"))
-		// {
-		// 	ApplyDamage(collision.GetComponent<Attack>().damage);
-		// 	collision.GetComponent<Attack>().DestroyAttack();
-		// }
+		if(collision.CompareTag("Attack"))
+		{
+			ApplyDamage(collision.GetComponent<AttackDistance>().damage);
+			collision.GetComponent<AttackDistance>().DestroyAttack();
+		}
 	}
 
 

@@ -7,6 +7,9 @@ TagManager:
   - Fly Enemy
   - Heart
   - PanDollar
+  - Attack
+  - Terrestrial Enemy
+  - Attack Enemy
   layers:
   - Default
   - TransparentFX

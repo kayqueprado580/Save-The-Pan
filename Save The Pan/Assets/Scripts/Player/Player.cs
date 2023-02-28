@@ -7,14 +7,11 @@ public class Player : MonoBehaviour
 
 	// [Header("Components")]
 	// public Animator animator;
-	// [SerializeField] private GameObject prefabAtk;
-	// [SerializeField] private Transform spawnAtk;
 	private Rigidbody2D rig;
 
 	[Header("Attributes")]
-	[SerializeField] private float speed;
+	public float speed;
 	[SerializeField] private float jumpForce;
-	// [SerializeField] private int health;
 	private bool isGrounded;
 
 
@@ -28,9 +25,6 @@ public class Player : MonoBehaviour
 		if (Input.GetButtonDown("Jump")) {
 			Jump();
 		}
-		// if (Input.GetKeyDown(KeyCode.LeftControl) && !Input.GetButtonDown("Jump")) {
-		// 	Trigger();
-		// }
 	}
 
 	void FixedUpdate()

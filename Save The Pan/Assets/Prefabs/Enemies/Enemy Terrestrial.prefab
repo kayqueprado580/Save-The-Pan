@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7658532411091647773}
   m_Layer: 6
   m_Name: Enemy Terrestrial
-  m_TagString: Untagged
+  m_TagString: Terrestrial Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

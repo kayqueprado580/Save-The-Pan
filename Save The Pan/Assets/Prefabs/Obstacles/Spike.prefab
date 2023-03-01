@@ -126,3 +126,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61c1af24488fd21428bcb3d40bef5a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  timeForDestruction: 30
+  valueDistanceForDestroy: 30

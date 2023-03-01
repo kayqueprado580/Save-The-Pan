@@ -138,4 +138,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 1
   damage: 1
+  valueDistanceForDestroy: 30
   speed: 2

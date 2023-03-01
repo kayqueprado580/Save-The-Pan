@@ -7,14 +7,15 @@ public class SpawnController : MonoBehaviour
 
 	public static SpawnController instance;
 
-	public float timeRespawnEnemy;
+	public float timeRespawnEnemy, timeRespawnObstacles;
 
-	private GameObject objEnemy;
+	private GameObject objEnemy, objObstacles;
 	private TerrestrialSpawn terrestrialSpawn;
+	private SpawnObstacles obstaclesSpawn;
 	private SpawnPlatform platformSpawn;
 	private Transform positionPlayer;
 
-	private float timeRespawnEnemyBase;
+	private float timeRespawnEnemyBase, timeRespawnObstaclesBase;
 
 	void Awake()
 	{
@@ -24,9 +25,10 @@ public class SpawnController : MonoBehaviour
 	void Start()
 	{
 		timeRespawnEnemyBase = timeRespawnEnemy;
+		timeRespawnObstaclesBase = timeRespawnObstacles;
 		terrestrialSpawn = GetComponent<TerrestrialSpawn>();
+		obstaclesSpawn = GetComponent<SpawnObstacles>();
 		platformSpawn = GetComponent<SpawnPlatform>();
-
 	}
 
 	void Update()
@@ -36,11 +38,27 @@ public class SpawnController : MonoBehaviour
 			timeRespawnEnemy -= Time.deltaTime;
 		}
 
+		if(objObstacles == null)
+		{
+			timeRespawnObstacles -= Time.deltaTime;
+		}
+
 		if(timeRespawnEnemy < 0)
 		{
 			SpawnEnemy();
 		}
 		
+		if(timeRespawnObstacles < 0)
+		{
+			SpawnObstacles();
+		}
+	}
+
+	private void SpawnObstacles()
+	{
+		int posKey = Random.Range(0, platformSpawn.nextSpawnPointsPlatform.Length);
+		objObstacles = obstaclesSpawn.Spawn(platformSpawn.nextSpawnPointsPlatform[posKey]);
+		timeRespawnObstacles = timeRespawnObstaclesBase;
 	}
 
 	private void SpawnEnemy()

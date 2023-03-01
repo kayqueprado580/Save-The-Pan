@@ -1562,6 +1562,7 @@ GameObject:
   - component: {fileID: 1873890162}
   - component: {fileID: 1873890161}
   - component: {fileID: 1873890160}
+  - component: {fileID: 1873890163}
   m_Layer: 0
   m_Name: Spawn Controller
   m_TagString: Untagged
@@ -1601,7 +1602,7 @@ MonoBehaviour:
   - {fileID: 5303130493210738155, guid: d4c5234bebb94e440be32b1bc449caad, type: 3}
   - {fileID: 5303130493210738155, guid: ed7e2b806ac6867479f60bc97a2ef5f2, type: 3}
   - {fileID: 5303130493210738155, guid: 7b1b2c0f317e6cd409155415385c5ba2, type: 3}
-  currentSpawnPointsPlatform: []
+  nextSpawnPointsPlatform: []
   eixoY: -4
 --- !u!114 &1873890161
 MonoBehaviour:
@@ -1616,7 +1617,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   terrestrialEnemyPrefab: {fileID: 7658532411091647774, guid: 961054e6148128644b93462611d50015, type: 3}
-  points: []
 --- !u!114 &1873890162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1629,7 +1629,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e05a8c389b38d8647b32d455ce957f15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeRespawnEnemy: 2
+  timeRespawnEnemy: 4
+  timeRespawnObstacles: 2
+--- !u!114 &1873890163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1873890158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a99c4290e9ba0184e917e032ba9d7366, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obstaclesPrefab:
+  - {fileID: 5782619423625474974, guid: cfddc66f0e3aed84999ccf2ccc403642, type: 3}
+  - {fileID: 2567518566854426775, guid: b6651dc58722ed64a9c98c1f74be1408, type: 3}
 --- !u!1 &1962804545
 GameObject:
   m_ObjectHideFlags: 0

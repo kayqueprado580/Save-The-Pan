@@ -127,11 +127,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 1
   damage: 1
-  valueDistanceForDestroy: 30
+  valueDistanceForDestroy: 40
+  timeForDestruction: 20
   attackPrefab: {fileID: 6556478307790351228, guid: 2fa6c466292f46a489cf311fb502113b, type: 3}
   pointForTrigger: {fileID: 7658532412296410067}
   throwTime: 1.5
-  timeForDestruction: 30
 --- !u!1 &7658532412296410060
 GameObject:
   m_ObjectHideFlags: 0

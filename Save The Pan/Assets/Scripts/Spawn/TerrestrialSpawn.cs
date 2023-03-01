@@ -11,6 +11,4 @@ public class TerrestrialSpawn : MonoBehaviour
 		GameObject obj = Instantiate(terrestrialEnemyPrefab, pointSpawn.position, pointSpawn.rotation);
 		return obj;
 	}
-
-
 }

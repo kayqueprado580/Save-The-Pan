@@ -9,7 +9,6 @@ public class SpawnPlatform : MonoBehaviour
 	public Transform[] nextSpawnPointsPlatform;
 	public float eixoY;
 	private List<Transform> currentPlatforms = new List<Transform>();
-	// private Transform[] nextSpawnPointPlatformAux;
 	private Transform player;
 	private Transform currentPlatformsPoint;
 	private int platformIndex;
@@ -23,7 +22,7 @@ public class SpawnPlatform : MonoBehaviour
 		{
 			Transform p = Instantiate(platforms[i], new Vector2(i * 25, eixoY), transform.rotation).transform;
 			currentPlatforms.Add(p);
-			offset +=25f;
+			offset += 25;
 		}
 
 		currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
@@ -65,6 +64,6 @@ public class SpawnPlatform : MonoBehaviour
 	private void Recycle(GameObject platform)
 	{
 		platform.transform.position = new Vector2(offset, eixoY);
-		offset +=25f; 
+		offset += 33; 
 	}
 }

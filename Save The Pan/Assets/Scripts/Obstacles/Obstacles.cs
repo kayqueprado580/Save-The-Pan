@@ -4,9 +4,7 @@ using UnityEngine;
 
 public class Obstacles : MonoBehaviour
 {
-
 	public float timeForDestruction, valueDistanceForDestroy;
-
 	private Transform positionCamera;
 
 	void Awake()

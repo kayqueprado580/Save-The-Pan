@@ -4,18 +4,19 @@ using UnityEngine;
 
 public class SpawnController : MonoBehaviour
 {
-
 	public static SpawnController instance;
+	
+	// [Header("Time Manager Respawn")]
+	public float timeRespawnTerrestrial, timeRespawnFly, timeRespawnObstacles, timeRespawnItens;
 
-	public float timeRespawnEnemy, timeRespawnObstacles;
-
-	private GameObject objEnemy, objObstacles;
+	private GameObject objEnemyTerrestrial, objEnemyFly, objObstacles, objItem;
 	private TerrestrialSpawn terrestrialSpawn;
+	private FlySpawn flySpawn;
 	private SpawnObstacles obstaclesSpawn;
 	private SpawnPlatform platformSpawn;
-	private Transform positionPlayer;
+	private SpawnItens itensSpawn;
 
-	private float timeRespawnEnemyBase, timeRespawnObstaclesBase;
+	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, timeRespawnObstaclesBase, timeRespawnItensBase;
 
 	void Awake()
 	{
@@ -24,34 +25,76 @@ public class SpawnController : MonoBehaviour
 
 	void Start()
 	{
-		timeRespawnEnemyBase = timeRespawnEnemy;
+		timeRespawnEnemyTerrestrialBase = timeRespawnTerrestrial;
+		timeRespawnEnemyFlyBase = timeRespawnFly;
+
 		timeRespawnObstaclesBase = timeRespawnObstacles;
+		timeRespawnItensBase = timeRespawnItens;
+
 		terrestrialSpawn = GetComponent<TerrestrialSpawn>();
+		flySpawn = GetComponent<FlySpawn>();
 		obstaclesSpawn = GetComponent<SpawnObstacles>();
 		platformSpawn = GetComponent<SpawnPlatform>();
+		itensSpawn = GetComponent<SpawnItens>();
 	}
 
 	void Update()
 	{
-		if(objEnemy == null)
+		VerificationObj();
+		ManagerSpawn();
+	}
+
+	private void VerificationObj()
+	{
+		if(objEnemyTerrestrial == null)
 		{
-			timeRespawnEnemy -= Time.deltaTime;
+			timeRespawnTerrestrial -= Time.deltaTime;
 		}
+
+		if(objEnemyFly == null)
+		{
+			timeRespawnFly -= Time.deltaTime;
+		}
+
 
 		if(objObstacles == null)
 		{
 			timeRespawnObstacles -= Time.deltaTime;
 		}
 
-		if(timeRespawnEnemy < 0)
+		if(objItem == null)
 		{
-			SpawnEnemy();
+			timeRespawnItens -= Time.deltaTime;
+		}
+	}
+
+	private void ManagerSpawn()
+	{
+		if(timeRespawnTerrestrial < 0)
+		{
+			SpawnTerrestrial();
+		}
+
+		if(timeRespawnFly < 0)
+		{
+			SpawnFly();
 		}
 		
 		if(timeRespawnObstacles < 0)
 		{
 			SpawnObstacles();
 		}
+
+		if(timeRespawnItens < 0)
+		{
+			SpawnItem();
+		}
+	}
+
+	private void SpawnItem()
+	{
+		objItem = itensSpawn.Spawn();
+		timeRespawnItens = timeRespawnItensBase;
 	}
 
 	private void SpawnObstacles()
@@ -61,10 +104,16 @@ public class SpawnController : MonoBehaviour
 		timeRespawnObstacles = timeRespawnObstaclesBase;
 	}
 
-	private void SpawnEnemy()
+	private void SpawnTerrestrial()
 	{
 		int posKey = Random.Range(0, platformSpawn.nextSpawnPointsPlatform.Length);
-		objEnemy = terrestrialSpawn.SpawnEnemyTerrestrial(platformSpawn.nextSpawnPointsPlatform[posKey]);
-		timeRespawnEnemy = timeRespawnEnemyBase;
+		objEnemyTerrestrial = terrestrialSpawn.SpawnEnemyTerrestrial(platformSpawn.nextSpawnPointsPlatform[posKey]);
+		timeRespawnTerrestrial = timeRespawnEnemyTerrestrialBase;
+	}
+
+	private void SpawnFly()
+	{
+		objEnemyFly = flySpawn.Spawn();
+		timeRespawnFly = timeRespawnEnemyFlyBase;
 	}
 }

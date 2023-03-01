@@ -6,7 +6,7 @@ public class Terrestrial : Enemy
 {
 	public GameObject attackPrefab;
 	public Transform pointForTrigger;
-	public float throwTime, timeForDestruction;
+	public float throwTime;
 	private float throwCount;
 
 	void Start()

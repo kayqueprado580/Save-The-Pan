@@ -6,7 +6,7 @@ public class Enemy : MonoBehaviour
 {
 	public int health;
 	public int damage;
-	public float valueDistanceForDestroy;
+	public float valueDistanceForDestroy, timeForDestruction;
 
 	private Transform positionCamera;
 

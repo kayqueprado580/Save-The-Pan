@@ -10,7 +10,7 @@ public class Fly : Enemy
 	void Start()
 	{
 		rig = GetComponent<Rigidbody2D>();
-		Destroy(this.gameObject, 5f);
+		Destroy(this.gameObject, timeForDestruction);
 	}
 
 	void FixedUpdate()

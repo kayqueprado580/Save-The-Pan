@@ -9,21 +9,47 @@ public class Player : MonoBehaviour
 	// public Animator animator;
 	private Rigidbody2D rig;
 
-	[Header("Attributes")]
-	public float speed;
-	[SerializeField] private float jumpForce;
-	private bool isGrounded;
-
+	private float speed, jumpForce, counterJump, timeGround, counterJumpRef, timeGroundRef;
+	private bool isGrounded, isJumping;
 
 	void Start()
 	{
 		rig = GetComponent<Rigidbody2D>();
+
+		counterJump = PlayerController.instance.counterJump;
+		timeGround = PlayerController.instance.timeGround;
+
+		counterJumpRef = counterJump;
+		timeGroundRef = timeGround;
 	}
 
 	void Update()
 	{
-		if (Input.GetButtonDown("Jump")) {
-			Jump();
+		jumpForce = PlayerController.instance.jumpForce;
+		speed = PlayerController.instance.speedPlayer;
+
+		timeGround -= Time.deltaTime;
+
+		if(isGrounded)
+		timeGround = timeGroundRef;
+
+		if (Input.GetButtonDown("Jump")) 
+		{
+			if(!isJumping)
+			{
+				isJumping = true;
+				Jump();
+			}
+		}
+
+		if(Input.GetButton("Jump"))
+		counterJump -= Time.deltaTime;
+
+
+		if(Input.GetButtonUp("Jump"))
+		{
+			counterJump = counterJumpRef;
+			CutJump();
 		}
 	}
 
@@ -34,10 +60,22 @@ public class Player : MonoBehaviour
 
 	private void Jump()
 	{
-		if(isGrounded)
+		if(timeGround > 0 && counterJump > 0)
 		{
-			rig.AddForce(new Vector2(0, jumpForce), ForceMode2D.Impulse);
+			rig.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 			isGrounded = false;
+		}
+		else 
+		{
+			isJumping = false;
+		}
+	}
+
+	private void CutJump()
+	{
+		if(!isGrounded && rig.velocity.y > 0)
+		{
+			rig.velocity = new Vector2(rig.velocity.x, rig.velocity.y * PlayerController.instance.valueJumpCut);
 		}
 	}
 
@@ -51,6 +89,7 @@ public class Player : MonoBehaviour
 		if(collision.gameObject.layer == 3)
 		{
 			isGrounded = true;
+			isJumping = false;
 		}
 	}
 }

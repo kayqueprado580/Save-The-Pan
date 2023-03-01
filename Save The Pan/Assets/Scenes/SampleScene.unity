@@ -1139,9 +1139,9 @@ GameObject:
   - component: {fileID: 993907229}
   - component: {fileID: 993907228}
   - component: {fileID: 993907227}
+  - component: {fileID: 993907231}
   - component: {fileID: 993907226}
   - component: {fileID: 993907230}
-  - component: {fileID: 993907231}
   - component: {fileID: 993907232}
   m_Layer: 0
   m_Name: Player
@@ -1162,8 +1162,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59cac50cbac462b4a8653ff8cf73e66a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 4
-  jumpForce: 8
 --- !u!50 &993907227
 Rigidbody2D:
   serializedVersion: 4
@@ -1256,9 +1254,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8c8fcd72a49bfa43b2907df6dd37b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedBase: 0
-  speedPlayer: 0
-  maxSpeed: 0
+  valueJumpCut: 0.25
+  counterJump: 0.3
+  timeGround: 0.2
+  jumpForce: 8
+  speedPlayer: 35
+  speedBase: 5
+  maxSpeed: 15
   timeForDestructionObj: 0.05
 --- !u!114 &993907232
 MonoBehaviour:

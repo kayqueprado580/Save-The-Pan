@@ -51,6 +51,9 @@ public class Player : MonoBehaviour
 			counterJump = counterJumpRef;
 			CutJump();
 		}
+
+		if(isGrounded)
+		PlayerController.instance.SetRunAnim();
 	}
 
 	void FixedUpdate()
@@ -62,6 +65,8 @@ public class Player : MonoBehaviour
 	{
 		if(timeGround > 0 && counterJump > 0)
 		{
+			PlayerController.instance.SetJumpAnim();
+
 			rig.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 			isGrounded = false;
 		}
@@ -75,6 +80,7 @@ public class Player : MonoBehaviour
 	{
 		if(!isGrounded && rig.velocity.y > 0)
 		{
+			PlayerController.instance.SetFallAnim();
 			rig.velocity = new Vector2(rig.velocity.x, rig.velocity.y * PlayerController.instance.valueJumpCut);
 		}
 	}

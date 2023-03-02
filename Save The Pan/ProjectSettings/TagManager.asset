@@ -10,6 +10,7 @@ TagManager:
   - Attack
   - Terrestrial Enemy
   - Attack Enemy
+  - check
   layers:
   - Default
   - TransparentFX

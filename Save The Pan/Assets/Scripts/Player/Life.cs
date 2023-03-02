@@ -21,7 +21,7 @@ public class Life : MonoBehaviour
 			StartCoroutine(Flick());
 			if(health <= 0)
 			{
-				Debug.Log("Game Over");
+				PlayerController.instance.GameOverPlayer();
 			}
 		}
 	}
@@ -39,5 +39,4 @@ public class Life : MonoBehaviour
 		recovery = true;
 		isTakeDamage = false;
 	}
-
 }

@@ -1052,6 +1052,7 @@ MonoBehaviour:
   panDollar: 0
   score: 0
   speed: 0
+  valueTimeDecreaseForSpawns: 0.2
 --- !u!1 &963676804
 GameObject:
   m_ObjectHideFlags: 0
@@ -1174,14 +1175,14 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 1.5
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_SleepingMode: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &993907228
 BoxCollider2D:
@@ -1192,7 +1193,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 993907225}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 134626665bb299841a5a5f5f5c6de0c7, type: 2}
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -1217,7 +1218,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 993907225}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.82, y: -3.16, z: 0}
+  m_LocalPosition: {x: -7.82, y: -2.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1254,13 +1255,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8c8fcd72a49bfa43b2907df6dd37b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isGameOver: 0
   valueJumpCut: 0.25
-  counterJump: 0.3
+  counterJump: 0.25
   timeGround: 0.2
-  jumpForce: 8
-  speedPlayer: 35
+  jumpForce: 14
+  speedPlayer: 5
   speedBase: 5
   maxSpeed: 15
+  velocityAttackDistance: 8
+  cooldownAttack: 0.8
+  maxVelocityAttack: 20
+  minCoolDownAttack: 0.5
   timeForDestructionObj: 0.05
 --- !u!114 &993907232
 MonoBehaviour:
@@ -1276,8 +1282,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefabDistanceAttack: {fileID: 1883001234172842963, guid: b6445b11d679ef04c8b55cffe531d1bf, type: 3}
   positionSpawnAttack: {fileID: 525586419}
-  velocityAttackDistance: 15
-  cooldownAttack: 0.7
 --- !u!1 &1126196314
 GameObject:
   m_ObjectHideFlags: 0
@@ -1971,6 +1975,9 @@ MonoBehaviour:
   timeRespawnFly: 3
   timeRespawnObstacles: 2
   timeRespawnItens: 6
+  minTimeTerrestrial: 2.5
+  minTimeFly: 1.5
+  minTimeObstacles: 1
 --- !u!114 &1873890163
 MonoBehaviour:
   m_ObjectHideFlags: 0

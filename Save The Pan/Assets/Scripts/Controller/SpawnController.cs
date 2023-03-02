@@ -5,9 +5,17 @@ using UnityEngine;
 public class SpawnController : MonoBehaviour
 {
 	public static SpawnController instance;
-	
-	// [Header("Time Manager Respawn")]
-	public float timeRespawnTerrestrial, timeRespawnFly, timeRespawnObstacles, timeRespawnItens;
+
+	[Header("Manager Time For Spawns")]
+	public float timeRespawnTerrestrial;
+	public float timeRespawnFly;
+	public float timeRespawnObstacles; 
+	public float timeRespawnItens;
+
+	[Header("Minimum Time Accept")]
+	public float minTimeTerrestrial;
+	public float minTimeFly;
+	public float minTimeObstacles;
 
 	private GameObject objEnemyTerrestrial, objEnemyFly, objObstacles, objItem;
 	private TerrestrialSpawn terrestrialSpawn;
@@ -15,7 +23,6 @@ public class SpawnController : MonoBehaviour
 	private SpawnObstacles obstaclesSpawn;
 	private SpawnPlatform platformSpawn;
 	private SpawnItens itensSpawn;
-
 	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, timeRespawnObstaclesBase, timeRespawnItensBase;
 
 	void Awake()
@@ -25,23 +32,38 @@ public class SpawnController : MonoBehaviour
 
 	void Start()
 	{
-		timeRespawnEnemyTerrestrialBase = timeRespawnTerrestrial;
-		timeRespawnEnemyFlyBase = timeRespawnFly;
-
-		timeRespawnObstaclesBase = timeRespawnObstacles;
-		timeRespawnItensBase = timeRespawnItens;
-
 		terrestrialSpawn = GetComponent<TerrestrialSpawn>();
 		flySpawn = GetComponent<FlySpawn>();
 		obstaclesSpawn = GetComponent<SpawnObstacles>();
 		platformSpawn = GetComponent<SpawnPlatform>();
 		itensSpawn = GetComponent<SpawnItens>();
+
+		timeRespawnEnemyTerrestrialBase = timeRespawnTerrestrial;
+		timeRespawnEnemyFlyBase = timeRespawnFly;
+		timeRespawnObstaclesBase = timeRespawnObstacles;
+		timeRespawnItensBase = timeRespawnItens;
 	}
 
 	void Update()
 	{
 		VerificationObj();
 		ManagerSpawn();
+	}
+
+	public void DecreaseTimeRespawn(float valueTimeDecreaseObjs)
+	{
+		timeRespawnEnemyTerrestrialBase = DecreaseTime(timeRespawnEnemyTerrestrialBase, valueTimeDecreaseObjs, minTimeTerrestrial);
+		timeRespawnEnemyFlyBase =  DecreaseTime(timeRespawnEnemyFlyBase, valueTimeDecreaseObjs, minTimeFly);
+		timeRespawnObstaclesBase = DecreaseTime(timeRespawnObstaclesBase, valueTimeDecreaseObjs, minTimeObstacles);
+	}
+
+	private float DecreaseTime(float timeBase, float valueDecrease, float minValue)
+	{
+		timeBase = timeBase - valueDecrease;
+		if(timeBase < minValue)
+		timeBase = minValue;
+
+		return timeBase;
 	}
 
 	private void VerificationObj()
@@ -95,19 +117,28 @@ public class SpawnController : MonoBehaviour
 	{
 		objItem = itensSpawn.Spawn();
 		timeRespawnItens = timeRespawnItensBase;
+		Destroy(objItem, 20f);
 	}
 
 	private void SpawnObstacles()
 	{
 		int posKey = Random.Range(0, platformSpawn.nextSpawnPointsPlatform.Length);
-		objObstacles = obstaclesSpawn.Spawn(platformSpawn.nextSpawnPointsPlatform[posKey]);
+		Transform positionSpawn = platformSpawn.nextSpawnPointsPlatform[posKey];
+
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objEnemyTerrestrial);
+
+		objObstacles = obstaclesSpawn.Spawn(positionSpawn);
 		timeRespawnObstacles = timeRespawnObstaclesBase;
 	}
 
 	private void SpawnTerrestrial()
 	{
 		int posKey = Random.Range(0, platformSpawn.nextSpawnPointsPlatform.Length);
-		objEnemyTerrestrial = terrestrialSpawn.SpawnEnemyTerrestrial(platformSpawn.nextSpawnPointsPlatform[posKey]);
+		Transform positionSpawn = platformSpawn.nextSpawnPointsPlatform[posKey];
+
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objObstacles);
+
+		objEnemyTerrestrial = terrestrialSpawn.SpawnEnemyTerrestrial(positionSpawn);
 		timeRespawnTerrestrial = timeRespawnEnemyTerrestrialBase;
 	}
 
@@ -115,5 +146,25 @@ public class SpawnController : MonoBehaviour
 	{
 		objEnemyFly = flySpawn.Spawn();
 		timeRespawnFly = timeRespawnEnemyFlyBase;
+		Destroy(objEnemyFly, 20f);
+	}
+
+	private Transform GetPositionForSpawn(int key, Transform positionPointSpawn, GameObject objAux)
+	{
+		if(objAux != null)
+		{
+			if(objAux.transform.position == positionPointSpawn.position)
+			{
+				try
+				{
+					positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key + 1];
+				}
+				catch
+				{
+					positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key - 1];
+				}
+			}
+		}
+		return positionPointSpawn;
 	}
 }

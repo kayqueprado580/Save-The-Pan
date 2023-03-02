@@ -6,24 +6,32 @@ public class PlayerController : MonoBehaviour
 {
 	public static PlayerController instance;
 
+	[Header("Manager GameOver Game")]
+	public bool isGameOver;
+
 	[Header("Manager Jump")]
 	[Range(0,0.5f)]
-	public float valueJumpCut = 0.25f;
-	public float counterJump = 0.3f;
-	public float timeGround = 0.2f;
-	public float jumpForce = 8f;
-
+	public float valueJumpCut;
+	public float counterJump;
+	public float timeGround;
+	public float jumpForce;
 
 	[Header("Manager Speed")]
 	public float speedPlayer;
 	[SerializeField] private float speedBase;
 	[SerializeField] private float maxSpeed;
 
+	[Header("Manager Attack")]
+	public float velocityAttackDistance;
+	public float cooldownAttack;
+	[SerializeField] private float maxVelocityAttack;
+	[SerializeField] private float minCoolDownAttack;
+
 	[Header("Manager itens destroy in scene")]
 	[SerializeField] private float timeForDestructionObj;
 
 	private Life life;
-
+	
 	void Awake()
 	{
 		instance = this;
@@ -38,12 +46,45 @@ public class PlayerController : MonoBehaviour
 
 		speedPlayer = speedBase;
 		GameController.instance.speed = speedPlayer;
+
 	}
 
 	void Update()
 	{
 		UIController.instance.health = life.health;
 		GameController.instance.speed = speedPlayer;
+
+		isGameOver = GameController.instance.GetDistanceCameraAndPlayer();
+
+		if(isGameOver)
+		GameOverPlayer();
+	}
+
+	public void IncreaseSpeed()
+	{
+		speedPlayer *= 1.15f;
+		if(speedPlayer > maxSpeed)
+		speedPlayer = maxSpeed;
+	}
+
+	public void IncreaseVelocityAttack()
+	{
+		velocityAttackDistance *= 1.15f;
+		if(velocityAttackDistance > maxVelocityAttack)
+		velocityAttackDistance = maxVelocityAttack;
+	}
+
+	public void DescreaseCoolDownAttack()
+	{
+		cooldownAttack = cooldownAttack - 0.05f;
+		if(cooldownAttack < minCoolDownAttack)
+		cooldownAttack = minCoolDownAttack;
+	}
+
+	public void GameOverPlayer()
+	{
+		Debug.Log("Game Over");
+		// GameController.instance.PauseGame();
 	}
 
 	private void OnTriggerEnter2D(Collider2D other)

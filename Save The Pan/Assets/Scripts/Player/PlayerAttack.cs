@@ -7,14 +7,23 @@ public class PlayerAttack : MonoBehaviour
 	[Header("Attack")]
 	[SerializeField] private GameObject prefabDistanceAttack;
 	[SerializeField] private Transform positionSpawnAttack;
-	[SerializeField] private float velocityAttackDistance = 8;
-	[SerializeField] private float cooldownAttack = 0.7f;
+	private float velocityAttackDistance;
+	private float cooldownAttack;
 	private bool isAttacking;
+
+	void Start()
+	{
+		velocityAttackDistance = PlayerController.instance.velocityAttackDistance;
+		cooldownAttack = PlayerController.instance.cooldownAttack;
+	}
 	
 	void Update()
 	{
 		if(Input.GetButtonDown("Fire1"))
 		DistanceAttack();
+
+		velocityAttackDistance = PlayerController.instance.velocityAttackDistance;
+		cooldownAttack = PlayerController.instance.cooldownAttack;
 	}
 
 	private void DistanceAttack()

@@ -4,19 +4,42 @@ using UnityEngine;
 
 public class GameController : MonoBehaviour
 {
-	public int life, panDollar;
-	public float score, speed;
 	public static GameController instance;
+
+	public int life, panDollar;
+	public float score, speed, valueTimeDecreaseForSpawns;
+
+	private Transform player, positionCamera;
 
 	void Awake()
 	{
 		instance = this;
+		positionCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Transform>();
+		player = GameObject.FindGameObjectWithTag("Player").transform;
 	}
 
 	void Update()
 	{
 		score += Time.deltaTime * speed;
 		UIController.instance.UpdateScore((int)score);
+	}
+
+	public bool GetDistanceCameraAndPlayer()
+	{
+		bool isGameOver = false;
+
+		if(Vector2.Distance(player.position, positionCamera.position) > 10)
+		isGameOver = true;
+
+		return isGameOver;
+	}
+
+	public void ManagerLevelDifficulty()
+	{
+		PlayerController.instance.IncreaseSpeed();
+		PlayerController.instance.IncreaseVelocityAttack();
+		PlayerController.instance.DescreaseCoolDownAttack();
+		SpawnController.instance.DecreaseTimeRespawn(valueTimeDecreaseForSpawns);
 	}
 
 	public void IncreaseScoreAfterEnemyDie()
@@ -34,5 +57,15 @@ public class GameController : MonoBehaviour
 	{
 		panDollar++;
 		score += 10f;
+	}
+
+	public void PauseGame()
+	{
+		Time.timeScale = 0;
+	}
+
+	public void ResumeGame()
+	{
+		Time.timeScale = 1;
 	}
 }

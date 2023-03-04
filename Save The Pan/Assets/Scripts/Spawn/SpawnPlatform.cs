@@ -64,6 +64,6 @@ public class SpawnPlatform : MonoBehaviour
 	private void Recycle(GameObject platform)
 	{
 		platform.transform.position = new Vector2(offset, eixoY);
-		offset += 33; 
+		offset += 27; 
 	}
 }

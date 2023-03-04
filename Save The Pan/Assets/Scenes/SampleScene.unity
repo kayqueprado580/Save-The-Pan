@@ -2327,10 +2327,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   platforms:
-  - {fileID: 5303130493210738155, guid: 10e56f93cb5f1b947b3e7db514438c31, type: 3}
-  - {fileID: 5303130493210738155, guid: 7b1b2c0f317e6cd409155415385c5ba2, type: 3}
+  - {fileID: 5303130493210738155, guid: 99683aa90d7a90d45938d43e59906016, type: 3}
+  - {fileID: 621477475365460201, guid: 2db01473effd90e4496b430887d98fc5, type: 3}
   nextSpawnPointsPlatform: []
-  eixoY: -4
+  eixoY: -4.5
 --- !u!114 &1873890161
 MonoBehaviour:
   m_ObjectHideFlags: 0

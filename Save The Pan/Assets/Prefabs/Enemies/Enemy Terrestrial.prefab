@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7658532411091647843}
   - component: {fileID: 7658532411091647772}
   - component: {fileID: 7658532411091647773}
+  - component: {fileID: 1490585488}
   m_Layer: 6
   m_Name: Enemy Terrestrial
   m_TagString: Terrestrial Enemy
@@ -76,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 624203127, guid: 4f5321f6255d92a438a91eb7f3103a3a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -100,7 +101,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.005603045, y: 0.041089177}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -111,7 +112,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.8692618, y: 0.91782165}
   m_EdgeRadius: 0
 --- !u!114 &7658532411091647773
 MonoBehaviour:
@@ -132,6 +133,26 @@ MonoBehaviour:
   attackPrefab: {fileID: 6556478307790351228, guid: 2fa6c466292f46a489cf311fb502113b, type: 3}
   pointForTrigger: {fileID: 7658532412296410067}
   throwTime: 1.5
+--- !u!95 &1490585488
+Animator:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7658532411091647774}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4b4683c9f93dd7647acc52efc3f88e19, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &7658532412296410060
 GameObject:
   m_ObjectHideFlags: 0

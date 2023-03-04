@@ -11,6 +11,8 @@ public class Fly : Enemy
 	{
 		rig = GetComponent<Rigidbody2D>();
 		Destroy(this.gameObject, timeForDestruction);
+
+		transform.eulerAngles = new Vector2(0,180);
 	}
 
 	void FixedUpdate()

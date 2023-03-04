@@ -16,14 +16,24 @@ public class UIController : MonoBehaviour
 	[Header("Score Points")]
 	[SerializeField] private TextMeshProUGUI scoreText;
 
+	[Header("HighScore Points")]
+	[SerializeField] private TextMeshProUGUI highScore;
+
 	void Awake()
 	{
 		instance = this;
+
+		UpdateHighScore(99999);
 	}
 
 	void Update()
 	{
 		MechanicHearts();
+	}
+
+	public void UpdateHighScore(int score)
+	{
+		highScore.text = score.ToString();
 	}
 
 	public void UpdateScore(int score)

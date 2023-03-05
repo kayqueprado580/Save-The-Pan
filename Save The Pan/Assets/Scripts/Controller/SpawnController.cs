@@ -11,19 +11,21 @@ public class SpawnController : MonoBehaviour
 	public float timeRespawnFly;
 	public float timeRespawnObstacles; 
 	public float timeRespawnItens;
+	public float timeRespawnDecoration;
 
 	[Header("Minimum Time Accept")]
 	public float minTimeTerrestrial;
 	public float minTimeFly;
 	public float minTimeObstacles;
 
-	private GameObject objEnemyTerrestrial, objEnemyFly, objObstacles, objItem;
+	private GameObject objEnemyTerrestrial, objEnemyFly, objObstacles, objItem, objDecoration;
 	private TerrestrialSpawn terrestrialSpawn;
 	private FlySpawn flySpawn;
 	private SpawnObstacles obstaclesSpawn;
 	private SpawnPlatform platformSpawn;
 	private SpawnItens itensSpawn;
-	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, timeRespawnObstaclesBase, timeRespawnItensBase;
+	private SpawnTree decorationSpawn;
+	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, timeRespawnObstaclesBase, timeRespawnItensBase, timeRespawnDecorationBase;
 
 	void Awake()
 	{
@@ -37,11 +39,13 @@ public class SpawnController : MonoBehaviour
 		obstaclesSpawn = GetComponent<SpawnObstacles>();
 		platformSpawn = GetComponent<SpawnPlatform>();
 		itensSpawn = GetComponent<SpawnItens>();
+		decorationSpawn = GetComponent<SpawnTree>();
 
 		timeRespawnEnemyTerrestrialBase = timeRespawnTerrestrial;
 		timeRespawnEnemyFlyBase = timeRespawnFly;
 		timeRespawnObstaclesBase = timeRespawnObstacles;
 		timeRespawnItensBase = timeRespawnItens;
+		timeRespawnDecorationBase = timeRespawnDecoration;
 	}
 
 	void Update()
@@ -88,6 +92,11 @@ public class SpawnController : MonoBehaviour
 		{
 			timeRespawnItens -= Time.deltaTime;
 		}
+
+		if(objDecoration == null)
+		{
+			timeRespawnDecoration -= Time.deltaTime;
+		}
 	}
 
 	private void ManagerSpawn()
@@ -111,6 +120,18 @@ public class SpawnController : MonoBehaviour
 		{
 			SpawnItem();
 		}
+
+		if(timeRespawnDecoration < 0)
+		{
+			SpawnDecoration();
+		}
+	}
+
+	private void SpawnDecoration()
+	{
+		objDecoration = decorationSpawn.Spawn();
+		timeRespawnDecoration = timeRespawnDecorationBase;
+		Destroy(objDecoration, 20f);
 	}
 
 	private void SpawnItem()

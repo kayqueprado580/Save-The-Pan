@@ -11,21 +11,27 @@ public class SpawnController : MonoBehaviour
 	public float timeRespawnFly;
 	public float timeRespawnObstacles; 
 	public float timeRespawnItens;
-	public float timeRespawnDecoration;
+	public float timeDecorationTree;
+	public float timeDecorationCloud;
+	public float timeDecorationPlate;
 
 	[Header("Minimum Time Accept")]
 	public float minTimeTerrestrial;
 	public float minTimeFly;
 	public float minTimeObstacles;
 
-	private GameObject objEnemyTerrestrial, objEnemyFly, objObstacles, objItem, objDecoration;
+	private GameObject objEnemyTerrestrial, objEnemyFly, objObstacles, objItem, objTree, objCloud, objPlate;
 	private TerrestrialSpawn terrestrialSpawn;
 	private FlySpawn flySpawn;
 	private SpawnObstacles obstaclesSpawn;
 	private SpawnPlatform platformSpawn;
 	private SpawnItens itensSpawn;
-	private SpawnTree decorationSpawn;
-	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, timeRespawnObstaclesBase, timeRespawnItensBase, timeRespawnDecorationBase;
+	private SpawnTree treeSpawn;
+	private SpawnCloud cloudSpawn;
+	private SpawnPlate plateSpawn;
+	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, 
+	timeRespawnObstaclesBase, timeRespawnItensBase, 
+	timeRespawnDecorationTreeBase, timeRespawnDecorationCloudBase, timeRespawnDecorationPlateBase;
 
 	void Awake()
 	{
@@ -39,13 +45,17 @@ public class SpawnController : MonoBehaviour
 		obstaclesSpawn = GetComponent<SpawnObstacles>();
 		platformSpawn = GetComponent<SpawnPlatform>();
 		itensSpawn = GetComponent<SpawnItens>();
-		decorationSpawn = GetComponent<SpawnTree>();
+		treeSpawn = GetComponent<SpawnTree>();
+		cloudSpawn = GetComponent<SpawnCloud>();
+		plateSpawn = GetComponent<SpawnPlate>();
 
 		timeRespawnEnemyTerrestrialBase = timeRespawnTerrestrial;
 		timeRespawnEnemyFlyBase = timeRespawnFly;
 		timeRespawnObstaclesBase = timeRespawnObstacles;
 		timeRespawnItensBase = timeRespawnItens;
-		timeRespawnDecorationBase = timeRespawnDecoration;
+		timeRespawnDecorationTreeBase = timeDecorationTree;
+		timeRespawnDecorationCloudBase = timeDecorationCloud;
+		timeRespawnDecorationPlateBase = timeDecorationPlate;
 	}
 
 	void Update()
@@ -82,7 +92,6 @@ public class SpawnController : MonoBehaviour
 			timeRespawnFly -= Time.deltaTime;
 		}
 
-
 		if(objObstacles == null)
 		{
 			timeRespawnObstacles -= Time.deltaTime;
@@ -93,9 +102,19 @@ public class SpawnController : MonoBehaviour
 			timeRespawnItens -= Time.deltaTime;
 		}
 
-		if(objDecoration == null)
+		if(objTree == null)
 		{
-			timeRespawnDecoration -= Time.deltaTime;
+			timeDecorationTree -= Time.deltaTime;
+		}
+
+		if(objCloud == null)
+		{
+			timeDecorationCloud -= Time.deltaTime;
+		}
+
+		if(objPlate == null)
+		{
+			timeDecorationPlate -= Time.deltaTime;
 		}
 	}
 
@@ -121,17 +140,41 @@ public class SpawnController : MonoBehaviour
 			SpawnItem();
 		}
 
-		if(timeRespawnDecoration < 0)
+		if(timeDecorationTree < 0)
 		{
-			SpawnDecoration();
+			SpawnDecorationTree();
+		}
+
+		if(timeDecorationCloud < 0)
+		{
+			SpawnDecorationCloud();
+		}
+
+		if(timeDecorationPlate < 0)
+		{
+			SpawnDecorationPlate();
 		}
 	}
 
-	private void SpawnDecoration()
+	private void SpawnDecorationPlate()
 	{
-		objDecoration = decorationSpawn.Spawn();
-		timeRespawnDecoration = timeRespawnDecorationBase;
-		Destroy(objDecoration, 20f);
+		objPlate = plateSpawn.Spawn();
+		timeDecorationPlate = timeRespawnDecorationPlateBase;
+		Destroy(objPlate, 10f);
+	}
+
+	private void SpawnDecorationCloud()
+	{
+		objCloud = cloudSpawn.Spawn();
+		timeDecorationCloud = timeRespawnDecorationCloudBase;
+		Destroy(objCloud, 10f);
+	}
+
+	private void SpawnDecorationTree()
+	{
+		objTree = treeSpawn.Spawn();
+		timeDecorationTree = timeRespawnDecorationTreeBase;
+		Destroy(objTree, 10f);
 	}
 
 	private void SpawnItem()
@@ -149,6 +192,8 @@ public class SpawnController : MonoBehaviour
 		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objEnemyTerrestrial);
 
 		objObstacles = obstaclesSpawn.Spawn(positionSpawn);
+		objObstacles.transform.SetParent(positionSpawn);
+		
 		timeRespawnObstacles = timeRespawnObstaclesBase;
 	}
 
@@ -160,6 +205,7 @@ public class SpawnController : MonoBehaviour
 		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objObstacles);
 
 		objEnemyTerrestrial = terrestrialSpawn.SpawnEnemyTerrestrial(positionSpawn);
+		objEnemyTerrestrial.transform.SetParent(positionSpawn);
 		timeRespawnTerrestrial = timeRespawnEnemyTerrestrialBase;
 	}
 

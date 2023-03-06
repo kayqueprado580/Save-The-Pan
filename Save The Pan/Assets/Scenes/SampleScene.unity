@@ -2616,11 +2616,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5e6fe041d7aa9844b97269b21b99aaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  platforms:
-  - {fileID: 5303130493210738155, guid: 99683aa90d7a90d45938d43e59906016, type: 3}
-  - {fileID: 621477475365460201, guid: 2db01473effd90e4496b430887d98fc5, type: 3}
-  - {fileID: 6826061083059527824, guid: 9c80cce509c5fb847b711ba106dee3e7, type: 3}
-  - {fileID: 4377112603396448215, guid: ca0410c96b4f4b4489e183507989149b, type: 3}
   nextSpawnPointsPlatform: []
   eixoY: -3.5
 --- !u!114 &1873890161
@@ -2648,13 +2643,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e05a8c389b38d8647b32d455ce957f15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeRespawnTerrestrial: 5
-  timeRespawnFly: 3
-  timeRespawnObstacles: 2
-  timeRespawnItens: 6
-  timeDecorationTree: 1
-  timeDecorationCloud: 0.5
-  timeDecorationPlate: 5
+  earlyPlatforms:
+  - {fileID: 5303130493210738155, guid: 99683aa90d7a90d45938d43e59906016, type: 3}
+  - {fileID: 621477475365460201, guid: 2db01473effd90e4496b430887d98fc5, type: 3}
+  endPlatforms:
+  - {fileID: 6826061083059527824, guid: 9c80cce509c5fb847b711ba106dee3e7, type: 3}
+  - {fileID: 4377112603396448215, guid: ca0410c96b4f4b4489e183507989149b, type: 3}
+  activePlatforms: []
+  timeRespawnTerrestrial: 1
+  timeRespawnFly: 99
+  timeRespawnObstacles: 1
+  timeRespawnItens: 99
+  timeDecorationTree: 99
+  timeDecorationCloud: 99
+  timeDecorationPlate: 99
   minTimeTerrestrial: 2.5
   minTimeFly: 1.5
   minTimeObstacles: 1

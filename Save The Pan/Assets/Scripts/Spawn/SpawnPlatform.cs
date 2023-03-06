@@ -5,7 +5,6 @@ using UnityEngine;
 public class SpawnPlatform : MonoBehaviour
 {
 
-	public List<GameObject> platforms = new List<GameObject>();
 	public Transform[] nextSpawnPointsPlatform;
 	public float eixoY;
 	private List<Transform> currentPlatforms = new List<Transform>();
@@ -13,10 +12,12 @@ public class SpawnPlatform : MonoBehaviour
 	private Transform currentPlatformsPoint;
 	private int platformIndex;
 	private float offset;
-
+	private List<GameObject> platforms = new List<GameObject>();
 
 	void Start()
 	{
+		platforms = SpawnController.instance.activePlatforms;
+
 		player = GameObject.FindGameObjectWithTag("Player").transform;
 		for(int i = 0; i < platforms.Count; i++)
 		{

@@ -6,6 +6,13 @@ public class SpawnController : MonoBehaviour
 {
 	public static SpawnController instance;
 
+	[Header("Manager Platform")]
+	public List<GameObject> earlyPlatforms = new List<GameObject>();
+	public List<GameObject> endPlatforms = new List<GameObject>();
+	public List<GameObject> activePlatforms = new List<GameObject>();
+	// public int valChangedPlatforms;
+	// private int countTypePlatform;
+
 	[Header("Manager Time For Spawns")]
 	public float timeRespawnTerrestrial;
 	public float timeRespawnFly;
@@ -32,10 +39,12 @@ public class SpawnController : MonoBehaviour
 	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, 
 	timeRespawnObstaclesBase, timeRespawnItensBase, 
 	timeRespawnDecorationTreeBase, timeRespawnDecorationCloudBase, timeRespawnDecorationPlateBase;
+	private bool isModifiablePlatforms;
 
 	void Awake()
 	{
 		instance = this;
+		ManagerPlatforms();
 	}
 
 	void Start()
@@ -56,12 +65,17 @@ public class SpawnController : MonoBehaviour
 		timeRespawnDecorationTreeBase = timeDecorationTree;
 		timeRespawnDecorationCloudBase = timeDecorationCloud;
 		timeRespawnDecorationPlateBase = timeDecorationPlate;
+		isModifiablePlatforms = true;
 	}
 
 	void Update()
 	{
 		VerificationObj();
 		ManagerSpawn();
+
+		// BETA FEATURES		
+		// if(GameController.instance.score >= valChangedPlatforms && isModifiablePlatforms)
+		// ManagerPlatforms();
 	}
 
 	public void DecreaseTimeRespawn(float valueTimeDecreaseObjs)
@@ -69,6 +83,35 @@ public class SpawnController : MonoBehaviour
 		timeRespawnEnemyTerrestrialBase = DecreaseTime(timeRespawnEnemyTerrestrialBase, valueTimeDecreaseObjs, minTimeTerrestrial);
 		timeRespawnEnemyFlyBase =  DecreaseTime(timeRespawnEnemyFlyBase, valueTimeDecreaseObjs, minTimeFly);
 		timeRespawnObstaclesBase = DecreaseTime(timeRespawnObstaclesBase, valueTimeDecreaseObjs, minTimeObstacles);
+	}
+
+	private void ManagerPlatforms()
+	{
+		AppendPlatforms(earlyPlatforms);
+		AppendPlatforms(endPlatforms);
+		// BETA FEATURES		
+		// if(GameController.instance.score >= valChangedPlatforms)
+		// {
+		// 	AppendPlatforms(endPlatforms);
+		// }
+
+		// isModifiablePlatforms = false;
+	}
+
+	private void AppendPlatforms(List<GameObject> plat)
+	{
+		for(int i = 0; i < plat.Count; i++)
+		{
+			activePlatforms.Add(plat[i]);
+		}
+	}
+
+	private void RemovePlatforms(List<GameObject> plat)
+	{
+		for(int i = 0; i < plat.Count; i++)
+		{
+			activePlatforms.RemoveAt(i);
+		}
 	}
 
 	private float DecreaseTime(float timeBase, float valueDecrease, float minValue)
@@ -193,7 +236,18 @@ public class SpawnController : MonoBehaviour
 
 		objObstacles = obstaclesSpawn.Spawn(positionSpawn);
 		objObstacles.transform.SetParent(positionSpawn);
-		
+
+		GameObject highHurdle = GameObject.FindGameObjectWithTag("HighHurdle");
+
+		if(highHurdle != null)
+		{
+			objObstacles.transform.position = new Vector3(objObstacles.transform.position.x, objObstacles.transform.position.y + 0.851f, objObstacles.transform.position.z);
+		}
+		else
+		{
+			objObstacles.transform.position = new Vector3(objObstacles.transform.position.x, objObstacles.transform.position.y + 0.49f, objObstacles.transform.position.z);
+		}
+
 		timeRespawnObstacles = timeRespawnObstaclesBase;
 	}
 
@@ -206,6 +260,8 @@ public class SpawnController : MonoBehaviour
 
 		objEnemyTerrestrial = terrestrialSpawn.SpawnEnemyTerrestrial(positionSpawn);
 		objEnemyTerrestrial.transform.SetParent(positionSpawn);
+
+		objEnemyTerrestrial.transform.position = new Vector3(objEnemyTerrestrial.transform.position.x, objEnemyTerrestrial.transform.position.y + 0.43f, objEnemyTerrestrial.transform.position.z);
 		timeRespawnTerrestrial = timeRespawnEnemyTerrestrialBase;
 	}
 

@@ -11,6 +11,7 @@ TagManager:
   - Terrestrial Enemy
   - Attack Enemy
   - check
+  - HighHurdle
   layers:
   - Default
   - TransparentFX

@@ -39,7 +39,7 @@ public class SpawnController : MonoBehaviour
 	private float timeRespawnEnemyTerrestrialBase, timeRespawnEnemyFlyBase, 
 	timeRespawnObstaclesBase, timeRespawnItensBase, 
 	timeRespawnDecorationTreeBase, timeRespawnDecorationCloudBase, timeRespawnDecorationPlateBase;
-	private bool isModifiablePlatforms;
+	// private bool isModifiablePlatforms;
 
 	void Awake()
 	{
@@ -65,7 +65,7 @@ public class SpawnController : MonoBehaviour
 		timeRespawnDecorationTreeBase = timeDecorationTree;
 		timeRespawnDecorationCloudBase = timeDecorationCloud;
 		timeRespawnDecorationPlateBase = timeDecorationPlate;
-		isModifiablePlatforms = true;
+		// isModifiablePlatforms = true;
 	}
 
 	void Update()
@@ -199,13 +199,6 @@ public class SpawnController : MonoBehaviour
 		}
 	}
 
-	private void SpawnDecorationPlate()
-	{
-		objPlate = plateSpawn.Spawn();
-		timeDecorationPlate = timeRespawnDecorationPlateBase;
-		Destroy(objPlate, 10f);
-	}
-
 	private void SpawnDecorationCloud()
 	{
 		objCloud = cloudSpawn.Spawn();
@@ -213,9 +206,34 @@ public class SpawnController : MonoBehaviour
 		Destroy(objCloud, 10f);
 	}
 
+	private void SpawnDecorationPlate()
+	{
+		int posKey = Random.Range(0, platformSpawn.pointsSpawnDecoration.Length);
+		Transform positionSpawn = platformSpawn.pointsSpawnDecoration[posKey];
+
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objTree, false);
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objPlate, false);
+
+		objPlate = plateSpawn.Spawn(positionSpawn);
+		objPlate.transform.SetParent(positionSpawn);
+		objPlate.transform.position = new Vector3(objPlate.transform.position.x, objPlate.transform.position.y + 0.751f, objPlate.transform.position.z);
+
+		timeDecorationPlate = timeRespawnDecorationPlateBase;
+		Destroy(objPlate, 10f);
+	}
+
 	private void SpawnDecorationTree()
 	{
-		objTree = treeSpawn.Spawn();
+		int posKey = Random.Range(0, platformSpawn.pointsSpawnDecoration.Length);
+		Transform positionSpawn = platformSpawn.pointsSpawnDecoration[posKey];
+
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objPlate, false);
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objTree, false);
+
+		objTree = treeSpawn.Spawn(positionSpawn);
+		objTree.transform.SetParent(positionSpawn);
+		objTree.transform.position = new Vector3(objTree.transform.position.x, objTree.transform.position.y + 2f, objTree.transform.position.z);
+
 		timeDecorationTree = timeRespawnDecorationTreeBase;
 		Destroy(objTree, 10f);
 	}
@@ -272,19 +290,33 @@ public class SpawnController : MonoBehaviour
 		Destroy(objEnemyFly, 20f);
 	}
 
-	private Transform GetPositionForSpawn(int key, Transform positionPointSpawn, GameObject objAux)
+	private Transform GetPositionForSpawn(int key, Transform positionPointSpawn, GameObject objAux, bool flagNextPlatforms = true)
 	{
 		if(objAux != null)
 		{
 			if(objAux.transform.position == positionPointSpawn.position)
 			{
-				try
+				if(flagNextPlatforms)
 				{
-					positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key + 1];
+					try
+					{
+						positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key + 1];
+					}
+					catch
+					{
+						positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key - 1];
+					}
 				}
-				catch
+				if(!flagNextPlatforms)
 				{
-					positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key - 1];
+					try
+					{
+						positionPointSpawn = platformSpawn.pointsSpawnDecoration[key + 1];
+					}
+					catch
+					{
+						positionPointSpawn = platformSpawn.pointsSpawnDecoration[key - 1];
+					}
 				}
 			}
 		}

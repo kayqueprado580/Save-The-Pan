@@ -5,13 +5,12 @@ using UnityEngine;
 public class SpawnPlate : MonoBehaviour
 {
 	[SerializeField] private GameObject plate;
-	[SerializeField] private Transform[] pointsForSpawn;
+	// [SerializeField] private Transform[] pointsForSpawn;
 	
-	public GameObject Spawn()
+	public GameObject Spawn(Transform pointSpawn)
 	{
-		int position = Random.Range(0, pointsForSpawn.Length);
-		GameObject obj = Instantiate(plate, pointsForSpawn[position].position, pointsForSpawn[position].rotation);
-
+		GameObject obj = Instantiate(plate, pointSpawn.position, pointSpawn.rotation);
 		return obj;
 	}
+	
 }

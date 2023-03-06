@@ -6,4 +6,5 @@ public class Platform : MonoBehaviour
 {
 	public Transform endPoint;
 	public Transform[] pointsForSpawn;
+	public Transform[] pointsForSpawnDecoration;
 }

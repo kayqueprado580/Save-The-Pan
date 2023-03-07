@@ -33,7 +33,9 @@ public class PlayerController : MonoBehaviour
 	[SerializeField] private float timeForDestructionObj;
 
 	private Life life;
-	
+
+	private CameraShaker cameraShaker;
+
 	void Awake()
 	{
 		instance = this;
@@ -42,13 +44,15 @@ public class PlayerController : MonoBehaviour
 	void Start()
 	{
 		life = GetComponent<Life>();
+		cameraShaker = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<CameraShaker>();
 
 		UIController.instance.health = life.health;
 		UIController.instance.heartsCount = life.heartsCount;
 
 		speedPlayer = speedBase;
 		GameController.instance.speed = speedPlayer;
-
+		
+		GameController.instance.ResumeGame();
 	}
 
 	void Update()
@@ -99,8 +103,15 @@ public class PlayerController : MonoBehaviour
 
 	public void GameOverPlayer()
 	{
-		Debug.Log("Game Over");
-		// GameController.instance.PauseGame();
+		GameController.instance.PauseGame();
+		UIController.instance.GameOverTrigger(true);
+		cameraShaker.StopShaking();
+		cameraShaker.shakeMagnitude = 0f;
+
+		if((int)GameController.instance.score > GameController.instance.highscore)
+		{
+			PlayerPrefs.SetInt("highscore", (int)GameController.instance.score);
+		}
 	}
 
 	private void OnTriggerEnter2D(Collider2D other)

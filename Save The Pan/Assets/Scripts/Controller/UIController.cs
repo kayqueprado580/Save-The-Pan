@@ -18,17 +18,31 @@ public class UIController : MonoBehaviour
 
 	[Header("HighScore Points")]
 	[SerializeField] private TextMeshProUGUI highScore;
+	private int highscore;
+
+	[Header("Game Over")]
+	[SerializeField] private GameObject panelGameover;
 
 	void Awake()
 	{
 		instance = this;
+		GameOverTrigger(false);
+	}
 
-		UpdateHighScore(99999);
+	void Start()
+	{
+		highscore = PlayerPrefs.GetInt("highscore", highscore);
+		UpdateHighScore(highscore);
 	}
 
 	void Update()
 	{
 		MechanicHearts();
+	}
+
+	public void GameOverTrigger(bool flag)
+	{
+		panelGameover.SetActive(flag);
 	}
 
 	public void UpdateHighScore(int score)

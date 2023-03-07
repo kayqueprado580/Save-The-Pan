@@ -26,7 +26,7 @@ public class PlayerAttack : MonoBehaviour
 		cooldownAttack = PlayerController.instance.cooldownAttack;
 	}
 
-	private void DistanceAttack()
+	public void DistanceAttack()
 	{
 		if(!isAttacking)
 		StartCoroutine(Attacking());

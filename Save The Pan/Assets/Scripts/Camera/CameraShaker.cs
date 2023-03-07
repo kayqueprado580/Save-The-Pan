@@ -6,7 +6,7 @@ public class CameraShaker : MonoBehaviour
 {
 	[Header("Camera Shaker Config")]
 	[SerializeField] private Camera screenActual;
-	[SerializeField] private float shakeMagnitude;
+	public float shakeMagnitude;
 	[SerializeField] private float shakeTime;
 	private Vector3 screenPositionInit;
 
@@ -16,6 +16,12 @@ public class CameraShaker : MonoBehaviour
 		screenPositionInit = screenActual.transform.position;
 		InvokeRepeating("StartShakingScreen", 0f, 0.005f);
 		Invoke("StopShaking", shakeTime);
+	}
+
+	public void StopShaking()
+	{
+		CancelInvoke("StartShakingScreen");
+		screenActual.transform.position = screenPositionInit;
 	}
 
 	private void StartShakingScreen()
@@ -31,9 +37,5 @@ public class CameraShaker : MonoBehaviour
 		screenActual.transform.position = screenIntermediatePos;
 	}
 
-	private void StopShaking()
-	{
-		CancelInvoke("StartShakingScreen");
-		screenActual.transform.position = screenPositionInit;
-	}
+
 }

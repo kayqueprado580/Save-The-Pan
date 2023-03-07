@@ -35,11 +35,7 @@ public class Player : MonoBehaviour
 
 		if (Input.GetButtonDown("Jump")) 
 		{
-			if(!isJumping)
-			{
-				isJumping = true;
-				Jump();
-			}
+			JumpValid();
 		}
 
 		if(Input.GetButton("Jump"))
@@ -59,6 +55,15 @@ public class Player : MonoBehaviour
 	void FixedUpdate()
 	{
 		Movement();
+	}
+
+	public void JumpValid()
+	{
+		if(!isJumping)
+		{
+			isJumping = true;
+			Jump();
+		}
 	}
 
 	private void Jump()

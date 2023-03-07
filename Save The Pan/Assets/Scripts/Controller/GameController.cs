@@ -6,7 +6,7 @@ public class GameController : MonoBehaviour
 {
 	public static GameController instance;
 
-	public int life, panDollar;
+	public int life, panDollar, highscore;
 	public float score, speed, valueTimeDecreaseForSpawns;
 
 	private Transform player, positionCamera;
@@ -22,6 +22,12 @@ public class GameController : MonoBehaviour
 	{
 		score += Time.deltaTime * speed;
 		UIController.instance.UpdateScore((int)score);
+
+		// if((int)score > highscore)
+		// {
+		// 	PlayerPrefs.SetInt("highscore", (int)score);
+		// 	UIController.instance.UpdateHighScore((int)score);
+		// }
 	}
 
 	public bool GetDistanceCameraAndPlayer()

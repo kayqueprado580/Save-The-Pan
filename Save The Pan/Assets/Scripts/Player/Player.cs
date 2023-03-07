@@ -33,20 +33,25 @@ public class Player : MonoBehaviour
 		if(isGrounded)
 		timeGround = timeGroundRef;
 
-		if (Input.GetButtonDown("Jump")) 
-		{
-			JumpValid();
+		if(!GameController.MOBILE){
+			if (Input.GetButtonDown("Jump")) 
+			{
+				JumpValid();
+			}
+
+			if(Input.GetButton("Jump"))
+			counterJump -= Time.deltaTime;
+
+
+			if(Input.GetButtonUp("Jump"))
+			{
+				counterJump = counterJumpRef;
+				CutJump();
+			}
 		}
 
-		if(Input.GetButton("Jump"))
-		counterJump -= Time.deltaTime;
-
-
-		if(Input.GetButtonUp("Jump"))
-		{
-			counterJump = counterJumpRef;
-			CutJump();
-		}
+		if(GameController.MOBILE)
+		CutJumpMobile();
 
 		if(isGrounded)
 		PlayerController.instance.SetRunAnim();
@@ -78,6 +83,15 @@ public class Player : MonoBehaviour
 		else 
 		{
 			isJumping = false;
+		}
+	}
+
+	private void CutJumpMobile()
+	{
+		if(!isGrounded && rig.velocity.y < 0.2f)
+		{
+			PlayerController.instance.SetFallAnim();
+			// rig.velocity = new Vector2(rig.velocity.x, rig.velocity.y * PlayerController.instance.valueJumpCut);
 		}
 	}
 

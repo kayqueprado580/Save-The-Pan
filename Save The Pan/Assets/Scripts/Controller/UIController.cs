@@ -23,10 +23,19 @@ public class UIController : MonoBehaviour
 	[Header("Game Over")]
 	[SerializeField] private GameObject panelGameover;
 
+	[Header("Manager Buttons Mobile")]
+	[SerializeField] private GameObject btnMobile;
+
 	void Awake()
 	{
 		instance = this;
 		GameOverTrigger(false);
+
+		if(GameController.MOBILE)
+		btnMobile.SetActive(true);
+
+		if(GameController.DEVELOPMENT)
+		btnMobile.SetActive(false);
 	}
 
 	void Start()

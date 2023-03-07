@@ -19,8 +19,10 @@ public class PlayerAttack : MonoBehaviour
 	
 	void Update()
 	{
-		if(Input.GetButtonDown("Fire1"))
-		DistanceAttack();
+		if(!GameController.MOBILE){
+			if(Input.GetButtonDown("Fire1"))
+			DistanceAttack();
+		}
 
 		velocityAttackDistance = PlayerController.instance.velocityAttackDistance;
 		cooldownAttack = PlayerController.instance.cooldownAttack;

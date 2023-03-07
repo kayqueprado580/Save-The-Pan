@@ -6,6 +6,8 @@ public class GameController : MonoBehaviour
 {
 	public static GameController instance;
 
+	public static bool DEVELOPMENT, MOBILE, ANDROID, IOS;
+
 	public int life, panDollar, highscore;
 	public float score, speed, valueTimeDecreaseForSpawns;
 
@@ -14,6 +16,22 @@ public class GameController : MonoBehaviour
 	void Awake()
 	{
 		instance = this;
+		#if UNITY_ANDROID
+		MOBILE = true;
+		ANDROID = true;
+		#endif
+		#if UNITY_IOS
+		MOBILE = true;
+		IOS = true;
+		#endif
+		#if UNITY_EDITOR
+		MOBILE = false;
+		DEVELOPMENT = true;
+    #endif
+	}
+
+	void Start()
+	{
 		positionCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Transform>();
 		player = GameObject.FindGameObjectWithTag("Player").transform;
 	}

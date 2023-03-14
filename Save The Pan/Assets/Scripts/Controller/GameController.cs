@@ -16,6 +16,7 @@ public class GameController : MonoBehaviour
 	void Awake()
 	{
 		instance = this;
+
 		#if UNITY_ANDROID
 		DEVELOPMENT = false;
 		MOBILE = true;

@@ -17,10 +17,12 @@ public class GameController : MonoBehaviour
 	{
 		instance = this;
 		#if UNITY_ANDROID
+		DEVELOPMENT = false;
 		MOBILE = true;
 		ANDROID = true;
 		#endif
 		#if UNITY_IOS
+		DEVELOPMENT = false;
 		MOBILE = true;
 		IOS = true;
 		#endif

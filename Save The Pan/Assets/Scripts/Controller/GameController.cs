@@ -26,6 +26,8 @@ public class GameController : MonoBehaviour
 		#endif
 		#if UNITY_EDITOR
 		MOBILE = false;
+		IOS = false;
+		ANDROID = false;
 		DEVELOPMENT = true;
     #endif
 	}

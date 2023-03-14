@@ -46,6 +46,9 @@ public class GameController : MonoBehaviour
 		score += Time.deltaTime * speed;
 		UIController.instance.UpdateScore((int)score);
 
+		if(Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Menu))
+		QuitGame();
+
 		// if((int)score > highscore)
 		// {
 		// 	PlayerPrefs.SetInt("highscore", (int)score);
@@ -96,5 +99,21 @@ public class GameController : MonoBehaviour
 	public void ResumeGame()
 	{
 		Time.timeScale = 1;
+	}
+
+	public void QuitGame()
+	{
+		// if(DEVELOPMENT)
+		// UnityEditor.EditorApplication.isPlaying = false;
+
+		// if(!DEVELOPMENT)
+		// Application.Quit();
+
+		#if UNITY_STANDALONE
+		Application.Quit();
+    #endif
+    #if UNITY_EDITOR
+		UnityEditor.EditorApplication.isPlaying = false;
+    #endif
 	}
 }

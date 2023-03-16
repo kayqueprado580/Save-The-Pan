@@ -8,6 +8,7 @@ public class SpawnPlatform : MonoBehaviour
 	public Transform[] nextSpawnPointsPlatform;
 	public Transform[] pointsSpawnDecoration;
 	public float eixoY;
+	public bool skipSpawn;
 	private List<Transform> currentPlatforms = new List<Transform>();
 	private Transform player;
 	private Transform currentPlatformsPoint;
@@ -53,12 +54,14 @@ public class SpawnPlatform : MonoBehaviour
 			currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
 			try
 			{
+				skipSpawn = false;
 				nextSpawnPointsPlatform = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawn;
 				pointsSpawnDecoration = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawnDecoration;
 
 			}
 			catch
 			{
+				skipSpawn = true;
 				nextSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
 				pointsSpawnDecoration = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawnDecoration;
 

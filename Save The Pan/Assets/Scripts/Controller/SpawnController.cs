@@ -9,7 +9,8 @@ public class SpawnController : MonoBehaviour
 	[Header("Manager Platform")]
 	public List<GameObject> earlyPlatforms = new List<GameObject>();
 	public List<GameObject> endPlatforms = new List<GameObject>();
-	public List<GameObject> activePlatforms = new List<GameObject>();
+	public 
+	List<GameObject> activePlatforms = new List<GameObject>();
 	// public int valChangedPlatforms;
 	// private int countTypePlatform;
 
@@ -27,7 +28,7 @@ public class SpawnController : MonoBehaviour
 	public float minTimeFly;
 	public float minTimeObstacles;
 
-	private GameObject objEnemyTerrestrial, objEnemyFly, objObstacles, objItem, objTree, objCloud, objPlate;
+	private GameObject objPlayer, objEnemyTerrestrial, objEnemyFly, objObstacles, objItem, objTree, objCloud, objPlate;
 	private TerrestrialSpawn terrestrialSpawn;
 	private FlySpawn flySpawn;
 	private SpawnObstacles obstaclesSpawn;
@@ -41,6 +42,9 @@ public class SpawnController : MonoBehaviour
 	timeRespawnDecorationTreeBase, timeRespawnDecorationCloudBase, timeRespawnDecorationPlateBase;
 	// private bool isModifiablePlatforms;
 
+	[Header("Manager position")]
+	private List<GameObject> objectsInstantiated = new List<GameObject>();
+
 	void Awake()
 	{
 		instance = this;
@@ -49,6 +53,8 @@ public class SpawnController : MonoBehaviour
 
 	void Start()
 	{
+		objPlayer = GameObject.FindGameObjectWithTag("Player");
+
 		terrestrialSpawn = GetComponent<TerrestrialSpawn>();
 		flySpawn = GetComponent<FlySpawn>();
 		obstaclesSpawn = GetComponent<SpawnObstacles>();
@@ -65,13 +71,18 @@ public class SpawnController : MonoBehaviour
 		timeRespawnDecorationTreeBase = timeDecorationTree;
 		timeRespawnDecorationCloudBase = timeDecorationCloud;
 		timeRespawnDecorationPlateBase = timeDecorationPlate;
+
+		objectsInstantiated.Add(objPlayer);
 		// isModifiablePlatforms = true;
 	}
 
 	void Update()
 	{
-		VerificationObj();
 		ManagerSpawn();
+		AppendObjectsTerrestrialActived();
+		ManagerObjects();
+
+		Debug.Log("objectsInstantiated-value: " + objectsInstantiated.Count);
 
 		// BETA FEATURES		
 		// if(GameController.instance.score >= valChangedPlatforms && isModifiablePlatforms)
@@ -123,80 +134,78 @@ public class SpawnController : MonoBehaviour
 		return timeBase;
 	}
 
-	private void VerificationObj()
+	private void ManagerObjects()
 	{
+
+		//Positions Without Platforms
+		if(objEnemyFly == null)
+		timeRespawnFly -= Time.deltaTime;
+		if(objCloud == null)
+		timeDecorationCloud -= Time.deltaTime;
+		if(objItem == null)
+		timeRespawnItens -= Time.deltaTime;
+
+		//Positions In Platforms
 		if(objEnemyTerrestrial == null)
 		{
 			timeRespawnTerrestrial -= Time.deltaTime;
+			objectsInstantiated.Remove(objEnemyTerrestrial);
 		}
-
-		if(objEnemyFly == null)
-		{
-			timeRespawnFly -= Time.deltaTime;
-		}
-
 		if(objObstacles == null)
 		{
 			timeRespawnObstacles -= Time.deltaTime;
+			objectsInstantiated.Remove(objObstacles);
 		}
-
-		if(objItem == null)
-		{
-			timeRespawnItens -= Time.deltaTime;
-		}
-
 		if(objTree == null)
 		{
 			timeDecorationTree -= Time.deltaTime;
+			objectsInstantiated.Remove(objTree);
 		}
-
-		if(objCloud == null)
-		{
-			timeDecorationCloud -= Time.deltaTime;
-		}
-
 		if(objPlate == null)
 		{
 			timeDecorationPlate -= Time.deltaTime;
+			objectsInstantiated.Remove(objPlate);
 		}
+
+	}
+
+	private void AppendObjectsTerrestrialActived()
+	{
+		if(objEnemyTerrestrial != null)
+		objectsInstantiated.Add(objEnemyTerrestrial);
+
+		if(objObstacles != null)
+		objectsInstantiated.Add(objObstacles);
+
+		if(objTree != null)
+		objectsInstantiated.Add(objTree);
+
+		if(objPlate != null)
+		objectsInstantiated.Add(objPlate);
 	}
 
 	private void ManagerSpawn()
 	{
 		if(timeRespawnTerrestrial < 0)
-		{
-			SpawnTerrestrial();
-		}
+		SpawnTerrestrial();
 
 		if(timeRespawnFly < 0)
-		{
-			SpawnFly();
-		}
+		SpawnFly();
 		
 		if(timeRespawnObstacles < 0)
-		{
-			SpawnObstacles();
-		}
+		SpawnObstacles();
 
 		if(timeRespawnItens < 0)
-		{
-			SpawnItem();
-		}
+		SpawnItem();
 
 		if(timeDecorationTree < 0)
-		{
-			SpawnDecorationTree();
-		}
+		SpawnDecorationTree();
 
 		if(timeDecorationCloud < 0)
-		{
-			SpawnDecorationCloud();
-		}
+		SpawnDecorationCloud();
 
 		if(timeDecorationPlate < 0)
-		{
-			SpawnDecorationPlate();
-		}
+		SpawnDecorationPlate();
 	}
 
 	private void SpawnDecorationCloud()
@@ -211,8 +220,10 @@ public class SpawnController : MonoBehaviour
 		int posKey = Random.Range(0, platformSpawn.pointsSpawnDecoration.Length);
 		Transform positionSpawn = platformSpawn.pointsSpawnDecoration[posKey];
 
-		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objTree, false);
-		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objPlate, false);
+		// positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objTree, false);
+		// positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objPlate, false);
+
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, false);
 
 		objPlate = plateSpawn.Spawn(positionSpawn);
 		objPlate.transform.SetParent(positionSpawn);
@@ -227,8 +238,10 @@ public class SpawnController : MonoBehaviour
 		int posKey = Random.Range(0, platformSpawn.pointsSpawnDecoration.Length);
 		Transform positionSpawn = platformSpawn.pointsSpawnDecoration[posKey];
 
-		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objPlate, false);
-		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objTree, false);
+		// positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objPlate, false);
+		// positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objTree, false);
+
+		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, false);
 
 		objTree = treeSpawn.Spawn(positionSpawn);
 		objTree.transform.SetParent(positionSpawn);
@@ -250,20 +263,26 @@ public class SpawnController : MonoBehaviour
 		int posKey = Random.Range(0, platformSpawn.nextSpawnPointsPlatform.Length);
 		Transform positionSpawn = platformSpawn.nextSpawnPointsPlatform[posKey];
 
-		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objEnemyTerrestrial);
+		// positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objEnemyTerrestrial);
 
-		objObstacles = obstaclesSpawn.Spawn(positionSpawn);
-		objObstacles.transform.SetParent(positionSpawn);
+		if(!platformSpawn.skipSpawn){
 
-		GameObject highHurdle = GameObject.FindGameObjectWithTag("HighHurdle");
+			positionSpawn = GetPositionForSpawn(posKey, positionSpawn);
 
-		if(highHurdle != null)
-		{
-			objObstacles.transform.position = new Vector3(objObstacles.transform.position.x, objObstacles.transform.position.y + 0.851f, objObstacles.transform.position.z);
-		}
-		else
-		{
-			objObstacles.transform.position = new Vector3(objObstacles.transform.position.x, objObstacles.transform.position.y + 0.49f, objObstacles.transform.position.z);
+			objObstacles = obstaclesSpawn.Spawn(positionSpawn);
+			objObstacles.transform.SetParent(positionSpawn);
+
+			GameObject highHurdle = GameObject.FindGameObjectWithTag("HighHurdle");
+
+			if(highHurdle != null)
+			{
+				objObstacles.transform.position = new Vector3(objObstacles.transform.position.x, objObstacles.transform.position.y + 0.851f, objObstacles.transform.position.z);
+			}
+			else
+			{
+				objObstacles.transform.position = new Vector3(objObstacles.transform.position.x, objObstacles.transform.position.y + 0.49f, objObstacles.transform.position.z);
+			}
+
 		}
 
 		timeRespawnObstacles = timeRespawnObstaclesBase;
@@ -274,12 +293,17 @@ public class SpawnController : MonoBehaviour
 		int posKey = Random.Range(0, platformSpawn.nextSpawnPointsPlatform.Length);
 		Transform positionSpawn = platformSpawn.nextSpawnPointsPlatform[posKey];
 
-		positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objObstacles);
+		// positionSpawn = GetPositionForSpawn(posKey, positionSpawn, objObstacles);
+		if(!platformSpawn.skipSpawn){
 
-		objEnemyTerrestrial = terrestrialSpawn.SpawnEnemyTerrestrial(positionSpawn);
-		objEnemyTerrestrial.transform.SetParent(positionSpawn);
+			positionSpawn = GetPositionForSpawn(posKey, positionSpawn);
 
-		objEnemyTerrestrial.transform.position = new Vector3(objEnemyTerrestrial.transform.position.x, objEnemyTerrestrial.transform.position.y + 0.43f, objEnemyTerrestrial.transform.position.z);
+			objEnemyTerrestrial = terrestrialSpawn.SpawnEnemyTerrestrial(positionSpawn);
+			objEnemyTerrestrial.transform.SetParent(positionSpawn);
+
+			objEnemyTerrestrial.transform.position = new Vector3(objEnemyTerrestrial.transform.position.x, objEnemyTerrestrial.transform.position.y + 0.43f, objEnemyTerrestrial.transform.position.z);
+		}
+
 		timeRespawnTerrestrial = timeRespawnEnemyTerrestrialBase;
 	}
 
@@ -290,11 +314,14 @@ public class SpawnController : MonoBehaviour
 		Destroy(objEnemyFly, 20f);
 	}
 
-	private Transform GetPositionForSpawn(int key, Transform positionPointSpawn, GameObject objAux, bool flagNextPlatforms = true)
+	private Transform GetPositionForSpawn(int key, Transform positionPointSpawn, bool flagNextPlatforms = true)
 	{
-		if(objAux != null)
-		{
-			if(objAux.transform.position == positionPointSpawn.position)
+		// List<Vector2> positions = new List<Vector2>();
+
+		foreach (GameObject obj in objectsInstantiated) {
+			// positions.Add(obj.transform.position);
+
+			if(obj.transform.position == positionPointSpawn.position)
 			{
 				if(flagNextPlatforms)
 				{
@@ -320,6 +347,41 @@ public class SpawnController : MonoBehaviour
 				}
 			}
 		}
+
 		return positionPointSpawn;
 	}
+
+	// private Transform GetPositionForSpawn(int key, Transform positionPointSpawn, GameObject objAux, bool flagNextPlatforms = true)
+	// {
+	// 	if(objAux != null)
+	// 	{
+	// 		if(objAux.transform.position == positionPointSpawn.position)
+	// 		{
+	// 			if(flagNextPlatforms)
+	// 			{
+	// 				try
+	// 				{
+	// 					positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key + 1];
+	// 				}
+	// 				catch
+	// 				{
+	// 					positionPointSpawn = platformSpawn.nextSpawnPointsPlatform[key - 1];
+	// 				}
+	// 			}
+	// 			if(!flagNextPlatforms)
+	// 			{
+	// 				try
+	// 				{
+	// 					positionPointSpawn = platformSpawn.pointsSpawnDecoration[key + 1];
+	// 				}
+	// 				catch
+	// 				{
+	// 					positionPointSpawn = platformSpawn.pointsSpawnDecoration[key - 1];
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// 	return positionPointSpawn;
+	// }
+
 }

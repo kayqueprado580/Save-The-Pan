@@ -11,16 +11,4 @@ public class SpawnTree : MonoBehaviour
 		GameObject obj = Instantiate(tree, pointSpawn.position, pointSpawn.rotation);
 		return obj;
 	}
-	
-
-	// [SerializeField] private GameObject tree;
-	// [SerializeField] private Transform[] pointsForSpawn;
-	
-	// public GameObject Spawn()
-	// {
-	// 	int position = Random.Range(0, pointsForSpawn.Length);
-	// 	GameObject obj = Instantiate(tree, pointsForSpawn[position].position, pointsForSpawn[position].rotation);
-
-	// 	return obj;
-	// }
 }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1273296401450330100}
   - component: {fileID: 1821440674818976401}
   - component: {fileID: 9092096447876813050}
-  - component: {fileID: 4493131837781538337}
+  - component: {fileID: 1066705255085271731}
   m_Layer: 0
   m_Name: High Hurdle
   m_TagString: HighHurdle
@@ -112,7 +112,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.6751096, y: 0.46999872}
   m_EdgeRadius: 0
---- !u!114 &4493131837781538337
+--- !u!114 &1066705255085271731
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -121,8 +121,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5782619423625474974}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61c1af24488fd21428bcb3d40bef5a08, type: 3}
+  m_Script: {fileID: 11500000, guid: 9f327d7ae9f9bca4ca93b732f91f88d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeForDestruction: 30
-  valueDistanceForDestroy: 25
+  valueDistanceForDestroy: 30

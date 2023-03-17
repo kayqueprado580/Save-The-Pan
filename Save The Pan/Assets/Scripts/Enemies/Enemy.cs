@@ -21,7 +21,7 @@ public class Enemy : MonoBehaviour
 
 		if(health <= 0)
 		{
-			SpawnController.instance.RemoveListObjects(gameObject);
+			SpawnController.instance.RemoveObjectsInScene(gameObject);
 			Destroy(gameObject);
 			GameController.instance.IncreaseScoreAfterEnemyDie();
 		}
@@ -31,7 +31,7 @@ public class Enemy : MonoBehaviour
 	{
 		if(Vector2.Distance(transform.position, positionCamera.position) > valueDistanceForDestroy)
 		{
-			SpawnController.instance.RemoveListObjects(gameObject);
+			SpawnController.instance.RemoveObjectsInScene(gameObject);
 			Destroy(gameObject);
 		}
 	}
@@ -41,6 +41,7 @@ public class Enemy : MonoBehaviour
 		if(collision.CompareTag("Player"))
 		{
 			collision.GetComponent<Life>().TakeDamage(damage);
+			SpawnController.instance.RemoveObjectsInScene(gameObject);
 			Destroy(gameObject);
 		}
 	}

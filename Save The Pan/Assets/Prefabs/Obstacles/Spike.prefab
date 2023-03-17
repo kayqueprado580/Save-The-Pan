@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3658899585505799384}
   - component: {fileID: 2318984803893742670}
   - component: {fileID: 720075360512693810}
-  - component: {fileID: 9198319239486173915}
+  - component: {fileID: 6284420915458936220}
   m_Layer: 0
   m_Name: Spike
   m_TagString: Untagged
@@ -114,7 +114,7 @@ PolygonCollider2D:
     - - {x: -0.037318707, y: 0.5027213}
       - {x: -0.43311405, y: -0.49698275}
       - {x: 0.37879133, y: -0.49701375}
---- !u!114 &9198319239486173915
+--- !u!114 &6284420915458936220
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -123,8 +123,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2567518566854426775}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61c1af24488fd21428bcb3d40bef5a08, type: 3}
+  m_Script: {fileID: 11500000, guid: a39f7f814e1deaf42823d2b452c93c50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeForDestruction: 30
-  valueDistanceForDestroy: 25
+  valueDistanceForDestroy: 30

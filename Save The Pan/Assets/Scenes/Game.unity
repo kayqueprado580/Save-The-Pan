@@ -3261,6 +3261,7 @@ MonoBehaviour:
   nextSpawnPointsPlatform: []
   pointsSpawnDecoration: []
   eixoY: -3.5
+  skipSpawn: 0
 --- !u!114 &1873890161
 MonoBehaviour:
   m_ObjectHideFlags: 0

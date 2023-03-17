@@ -96,6 +96,13 @@ public class SpawnController : MonoBehaviour
 		timeRespawnObstaclesBase = DecreaseTime(timeRespawnObstaclesBase, valueTimeDecreaseObjs, minTimeObstacles);
 	}
 
+	public void RemoveListObjects(GameObject obj)
+	{
+		int aux = GetPositionInListObjects(obj);
+		if(aux != -1)
+		objectsInstantiated.RemoveAt(aux);
+	}
+
 	private void ManagerPlatforms()
 	{
 		AppendPlatforms(earlyPlatforms);
@@ -149,22 +156,47 @@ public class SpawnController : MonoBehaviour
 		if(objEnemyTerrestrial == null)
 		{
 			timeRespawnTerrestrial -= Time.deltaTime;
-			objectsInstantiated.Remove(objEnemyTerrestrial);
+			// int aux = GetPositionInListObjects(objEnemyTerrestrial);
+			// if(aux != -1)
+			// objectsInstantiated.RemoveAt(aux);
+			// RemoveListObjects(objEnemyTerrestrial);
 		}
 		if(objObstacles == null)
 		{
+			// objectsInstantiated.Remove(objObstacles);
+			// objectsInstantiated.RemoveAt(GetPositionInListObjects(objObstacles));
+
 			timeRespawnObstacles -= Time.deltaTime;
-			objectsInstantiated.Remove(objObstacles);
+
+			// int aux = GetPositionInListObjects(objObstacles);
+			// if(aux != -1)
+			// objectsInstantiated.RemoveAt(aux);
+			// RemoveListObjects(objObstacles);
 		}
 		if(objTree == null)
 		{
+			// objectsInstantiated.Remove(objTree);
+			// objectsInstantiated.RemoveAt(GetPositionInListObjects(objTree));
+
 			timeDecorationTree -= Time.deltaTime;
-			objectsInstantiated.Remove(objTree);
+
+			// int aux = GetPositionInListObjects(objTree);
+			// if(aux != -1)
+			// objectsInstantiated.RemoveAt(aux);
+			// RemoveListObjects(objTree);
 		}
 		if(objPlate == null)
 		{
+			// objectsInstantiated.RemoveAt(GetPositionInListObjects(objPlate));
+			// objectsInstantiated.Remove(objPlate);
+
 			timeDecorationPlate -= Time.deltaTime;
-			objectsInstantiated.Remove(objPlate);
+
+			// int aux = GetPositionInListObjects(objPlate);
+			// if(aux != -1)
+			// objectsInstantiated.RemoveAt(aux);
+			// RemoveListObjects(objPlate);
+
 		}
 
 	}
@@ -172,16 +204,35 @@ public class SpawnController : MonoBehaviour
 	private void AppendObjectsTerrestrialActived()
 	{
 		if(objEnemyTerrestrial != null)
-		objectsInstantiated.Add(objEnemyTerrestrial);
+		{
+			// GameObject objectFound = objectsInstantiated.Find(objeto => objeto.name == objEnemyTerrestrial.name);
+			// if (objectFound == null)
+			if (!SearchGameObjectInSceneActivaded(objEnemyTerrestrial))
+			objectsInstantiated.Add(objEnemyTerrestrial);
+		}
 
 		if(objObstacles != null)
-		objectsInstantiated.Add(objObstacles);
+		{
+			// GameObject objectFound = objectsInstantiated.Find(objeto => objeto.name == objObstacles.name);
+			// if (objectFound == null)
+			if (!SearchGameObjectInSceneActivaded(objObstacles))
+			objectsInstantiated.Add(objObstacles);
+		}
 
 		if(objTree != null)
-		objectsInstantiated.Add(objTree);
+		{
+			// GameObject objectFound = objectsInstantiated.Find(objeto => objeto.name == objTree.name);
+			// if (objectFound == null)
+			if (!SearchGameObjectInSceneActivaded(objTree))
+			objectsInstantiated.Add(objTree);
+		}
 
 		if(objPlate != null)
-		objectsInstantiated.Add(objPlate);
+		{
+			// GameObject objectFound = objectsInstantiated.Find(objeto => objeto.name == objPlate.name);
+			if (!SearchGameObjectInSceneActivaded(objPlate))
+			objectsInstantiated.Add(objPlate);
+		}
 	}
 
 	private void ManagerSpawn()
@@ -349,6 +400,35 @@ public class SpawnController : MonoBehaviour
 		}
 
 		return positionPointSpawn;
+	}
+
+	private bool SearchGameObjectInSceneActivaded(GameObject objSearch)
+	{
+		GameObject objectFound = objectsInstantiated.Find(objeto => objeto.name == objSearch.name);
+		if (objectFound == null)
+		{
+			return false;
+		}
+		else
+		{
+			return true;
+		}
+	}
+
+	private int GetPositionInListObjects(GameObject objSearch)
+	{
+		// int posicaoDoObjeto = objectsInstantiated.IndexOf(GameObject.Find(objSearch.name));
+		int positionObject = -1;
+
+		for (int i = 0; i < objectsInstantiated.Count; i++)
+		{
+			if (objectsInstantiated[i] == objSearch)
+			{
+				positionObject = i;
+				break;
+			}
+		}
+		return positionObject;
 	}
 
 	// private Transform GetPositionForSpawn(int key, Transform positionPointSpawn, GameObject objAux, bool flagNextPlatforms = true)

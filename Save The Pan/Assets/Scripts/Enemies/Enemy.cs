@@ -21,7 +21,7 @@ public class Enemy : MonoBehaviour
 
 		if(health <= 0)
 		{
-			Debug.Log("Enemy Died");
+			SpawnController.instance.RemoveListObjects(gameObject);
 			Destroy(gameObject);
 			GameController.instance.IncreaseScoreAfterEnemyDie();
 		}
@@ -30,7 +30,10 @@ public class Enemy : MonoBehaviour
 	public void DestroyAfterCam()
 	{
 		if(Vector2.Distance(transform.position, positionCamera.position) > valueDistanceForDestroy)
-		Destroy(gameObject);
+		{
+			SpawnController.instance.RemoveListObjects(gameObject);
+			Destroy(gameObject);
+		}
 	}
 
 	public void ApplyDamagePlayer(Collider2D collision)

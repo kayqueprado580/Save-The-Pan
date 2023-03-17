@@ -20,7 +20,10 @@ public class Obstacles : MonoBehaviour
 	void Update()
 	{
 		if(Vector2.Distance(transform.position, positionCamera.position) > valueDistanceForDestroy)
-		Destroy(this.gameObject);
+		{
+			SpawnController.instance.RemoveListObjects(this.gameObject);
+			Destroy(this.gameObject);
+		}
 	}
 
 	private void OnTriggerEnter2D(Collider2D collision)

@@ -15,18 +15,15 @@ public class SpawnPlatform : MonoBehaviour
 	private int platformIndex;
 	private float offset;
 	private List<GameObject> platforms = new List<GameObject>();
+	private bool isChangedPlatforms;
 
 	void Start()
 	{
-		platforms = SpawnController.instance.activePlatforms;
-
+		platforms = PlatformController.instance.earlyPlatforms;
 		player = GameObject.FindGameObjectWithTag("Player").transform;
-		for(int i = 0; i < platforms.Count; i++)
-		{
-			Transform p = Instantiate(platforms[i], new Vector2(i * 26, eixoY), transform.rotation).transform;
-			currentPlatforms.Add(p);
-			offset += 27;
-		}
+
+		AppendPlatforms(platforms);
+		offset += 27;
 
 		currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
 		pointsSpawnDecoration = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawnDecoration;
@@ -36,6 +33,14 @@ public class SpawnPlatform : MonoBehaviour
 	void Update()
 	{
 		Move();
+		if(PlatformController.instance.isModifiablePlatforms)
+		{
+			platforms = PlatformController.instance.endPlatforms;
+			AppendPlatforms(platforms, false);
+			PlatformController.instance.isModifiablePlatforms = false;
+			isChangedPlatforms = true;
+		}
+
 	}
 
 	void Move()
@@ -44,6 +49,7 @@ public class SpawnPlatform : MonoBehaviour
 		if(distance >= 1)
 		{
 			Recycle(currentPlatforms[platformIndex].gameObject);
+
 			platformIndex++;
 
 			if(platformIndex > currentPlatforms.Count - 1)
@@ -51,28 +57,45 @@ public class SpawnPlatform : MonoBehaviour
 				platformIndex = 0;
 			}
 
+			SetupPoints();
 			currentPlatformsPoint = currentPlatforms[platformIndex].GetComponent<Platform>().endPoint;
-			try
-			{
-				skipSpawn = false;
-				nextSpawnPointsPlatform = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawn;
-				pointsSpawnDecoration = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawnDecoration;
+		}
+	}
 
-			}
-			catch
-			{
-				skipSpawn = true;
-				nextSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
-				pointsSpawnDecoration = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawnDecoration;
+	private void SetupPoints()
+	{
+		try
+		{
+			skipSpawn = false;
+			nextSpawnPointsPlatform = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawn;
+			pointsSpawnDecoration = currentPlatforms[platformIndex + 1].GetComponent<Platform>().pointsForSpawnDecoration;
+		}
+		catch
+		{
+			skipSpawn = true;
+			nextSpawnPointsPlatform = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawn;
+			pointsSpawnDecoration = currentPlatforms[platformIndex].GetComponent<Platform>().pointsForSpawnDecoration;
+		}
+	}
 
-			}
-			
+	private void AppendPlatforms(List<GameObject> platforms, bool flag = true)
+	{
+		PlatformController.instance.AddPlatformsList(platforms);
+		
+		for(int i = 0; i < platforms.Count; i++)
+		{
+			Vector2 position = new Vector2(i * 26, eixoY);
+			if(!flag)
+			position = new Vector2(offset, eixoY);
+
+			Transform p = Instantiate(platforms[i], position, transform.rotation).transform;
+			currentPlatforms.Add(p);	
 		}
 	}
 
 	private void Recycle(GameObject platform)
 	{
 		platform.transform.position = new Vector2(offset, eixoY);
-		offset += 28; 
+		offset += 28;
 	}
 }

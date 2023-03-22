@@ -12,6 +12,7 @@ TagManager:
   - Attack Enemy
   - check
   - HighHurdle
+  - Platform Ice
   layers:
   - Default
   - TransparentFX

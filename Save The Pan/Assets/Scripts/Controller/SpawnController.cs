@@ -6,15 +6,6 @@ public class SpawnController : MonoBehaviour
 {
 	public static SpawnController instance;
 
-	[Header("Manager Platform")]
-	public List<GameObject> earlyPlatforms = new List<GameObject>();
-	public List<GameObject> endPlatforms = new List<GameObject>();
-	public 
-	List<GameObject> activePlatforms = new List<GameObject>();
-	// public int valChangedPlatforms;
-	// private int countTypePlatform;
-	// private bool isModifiablePlatforms;
-
 	[Header("Manager Time For Spawns")]
 	public float timeRespawnTerrestrial;
 	public float timeRespawnFly;
@@ -29,6 +20,7 @@ public class SpawnController : MonoBehaviour
 	public float minTimeFly;
 	public float minTimeObstacles;
 
+	[Header("Manager Spawns Objects")]
 	private GameObject objPlayer, objEnemyTerrestrial, objEnemyFly, objObstacles, objHigh, objSpike, objItem, objTree, objCloud, objPlate;
 	private Transform playerTransform;
 	private TerrestrialSpawn terrestrialSpawn;
@@ -49,7 +41,6 @@ public class SpawnController : MonoBehaviour
 	void Awake()
 	{
 		instance = this;
-		ManagerPlatforms();
 	}
 
 	void Start()
@@ -60,11 +51,13 @@ public class SpawnController : MonoBehaviour
 		terrestrialSpawn = GetComponent<TerrestrialSpawn>();
 		flySpawn = GetComponent<FlySpawn>();
 		obstaclesSpawn = GetComponent<SpawnObstacles>();
-		platformSpawn = GetComponent<SpawnPlatform>();
 		itensSpawn = GetComponent<SpawnItens>();
 		treeSpawn = GetComponent<SpawnTree>();
 		cloudSpawn = GetComponent<SpawnCloud>();
 		plateSpawn = GetComponent<SpawnPlate>();
+
+		// platformSpawn = GetComponent<SpawnPlatform>();
+		platformSpawn =  PlatformController.instance.platformSpawn;
 
 		timeRespawnEnemyTerrestrialBase = timeRespawnTerrestrial;
 		timeRespawnEnemyFlyBase = timeRespawnFly;
@@ -75,7 +68,6 @@ public class SpawnController : MonoBehaviour
 		timeRespawnDecorationPlateBase = timeDecorationPlate;
 
 		objectsInstantiated.Add(objPlayer);
-		// isModifiablePlatforms = true;
 	}
 
 	void Update()
@@ -83,17 +75,6 @@ public class SpawnController : MonoBehaviour
 		TriggerTimerSpawn();
 		AppendObjectsActivedScene();
 		ManagerTimerObjects();
-
-		// Debug.Log("Objetos Instanciados Terrestres: " + objectsInstantiated.Count);
-
-		// foreach (GameObject obj in objectsInstantiated)
-		// {
-		// 	Debug.Log("OBJ INSTANCIADO: " + obj.name + "\n");
-		// }
-
-		// BETA FEATURES		
-		// if(GameController.instance.score >= valChangedPlatforms && isModifiablePlatforms)
-		// ManagerPlatforms();
 	}
 
 	public void DecreaseTimeRespawn(float valueTimeDecreaseObjs)
@@ -109,35 +90,6 @@ public class SpawnController : MonoBehaviour
 		if(val != -1)
 		{
 			objectsInstantiated.RemoveAt(val);
-		}
-	}
-
-	private void ManagerPlatforms()
-	{
-		AppendPlatforms(earlyPlatforms);
-		AppendPlatforms(endPlatforms);
-		// BETA FEATURES		
-		// if(GameController.instance.score >= valChangedPlatforms)
-		// {
-		// 	AppendPlatforms(endPlatforms);
-		// }
-
-		// isModifiablePlatforms = false;
-	}
-
-	private void AppendPlatforms(List<GameObject> plat)
-	{
-		for(int i = 0; i < plat.Count; i++)
-		{
-			activePlatforms.Add(plat[i]);
-		}
-	}
-
-	private void RemovePlatforms(List<GameObject> plat)
-	{
-		for(int i = 0; i < plat.Count; i++)
-		{
-			activePlatforms.RemoveAt(i);
 		}
 	}
 

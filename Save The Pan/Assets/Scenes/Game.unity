@@ -1692,7 +1692,7 @@ MonoBehaviour:
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.9622642, g: 0.30855894, b: 0.26779994, a: 0.60784316}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -2513,6 +2513,8 @@ MonoBehaviour:
   highScore: {fileID: 1223779340}
   panelGameover: {fileID: 1747523617}
   btnMobile: {fileID: 1597491916}
+  btnJump: {fileID: 917695262}
+  colorBtnPressd: {r: 0.24474904, g: 0.9433962, b: 0.8627013, a: 0.6666667}
 --- !u!1 &1486196333
 GameObject:
   m_ObjectHideFlags: 0
@@ -3009,7 +3011,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1597491917
 RectTransform:
   m_ObjectHideFlags: 0

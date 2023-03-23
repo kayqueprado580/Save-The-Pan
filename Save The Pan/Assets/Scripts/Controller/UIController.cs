@@ -25,17 +25,20 @@ public class UIController : MonoBehaviour
 
 	[Header("Manager Buttons Mobile")]
 	[SerializeField] private GameObject btnMobile;
+	[SerializeField] private GameObject btnJump;
+	[SerializeField] private Color colorBtnPressd;
+	private Color colorBtnJumpBase;
 
 	void Awake()
 	{
 		instance = this;
 		GameOverTrigger(false);
 
-		if(GameController.MOBILE)
-		btnMobile.SetActive(true);
+		// if(GameController.MOBILE)
+		// btnMobile.SetActive(true);
 
-		if(GameController.DEVELOPMENT)
-		btnMobile.SetActive(false);
+		// if(GameController.DEVELOPMENT)
+		// btnMobile.SetActive(false);
 	}
 
 	void Start()
@@ -62,6 +65,17 @@ public class UIController : MonoBehaviour
 	public void UpdateScore(int score)
 	{
 		scoreText.text = score.ToString();
+	}
+
+	public void PressBtnJump()
+	{
+		colorBtnJumpBase = btnJump.GetComponent<Image>().color;
+		btnJump.GetComponent<Image>().color = colorBtnPressd;
+	}
+
+	public void DepressBtnJump()
+	{
+		btnJump.GetComponent<Image>().color = colorBtnJumpBase;
 	}
 
 	private void MechanicHearts()

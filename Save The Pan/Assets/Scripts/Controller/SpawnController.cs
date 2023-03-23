@@ -55,8 +55,6 @@ public class SpawnController : MonoBehaviour
 		treeSpawn = GetComponent<SpawnTree>();
 		cloudSpawn = GetComponent<SpawnCloud>();
 		plateSpawn = GetComponent<SpawnPlate>();
-
-		// platformSpawn = GetComponent<SpawnPlatform>();
 		platformSpawn =  PlatformController.instance.platformSpawn;
 
 		timeRespawnEnemyTerrestrialBase = timeRespawnTerrestrial;

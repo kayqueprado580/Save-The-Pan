@@ -24,21 +24,26 @@ public class PlatformController : MonoBehaviour
 		platformSpawn = GetComponent<SpawnPlatform>();
 	}
 
-	public void DestroyPlatformsOldest()
-	{
-		foreach (GameObject platform in activePlatforms) {
-			if(platform.gameObject.tag != "Platform Ice")
-			{
-				Destroy(platform);
-			}
-		}
-	}
-
 	public void AddPlatformsList(List<GameObject> plat)
 	{
 		for(int i = 0; i < plat.Count; i++)
 		{
 			activePlatforms.Add(plat[i]);
+		}
+	}
+
+	//FEATURE
+	public void DestroyPlatformsOldest()
+	{
+		foreach (GameObject platform in activePlatforms) {
+			if(platform.gameObject.tag == "Platform Ice")
+			{
+				Debug.Log("Destroy Ice Platform...");
+			}
+			if(platform.gameObject.tag == "Forest")
+			{
+				Debug.Log("Destroy Forest Platform...");
+			}
 		}
 	}
 

@@ -15,7 +15,7 @@ public class SpawnPlatform : MonoBehaviour
 	private int platformIndex;
 	private float offset;
 	private List<GameObject> platforms = new List<GameObject>();
-	private bool isChangedPlatforms;
+	// private bool isChangedPlatforms;
 
 	void Start()
 	{
@@ -33,13 +33,15 @@ public class SpawnPlatform : MonoBehaviour
 	void Update()
 	{
 		Move();
-		if(PlatformController.instance.isModifiablePlatforms)
-		{
-			platforms = PlatformController.instance.endPlatforms;
-			AppendPlatforms(platforms, false);
-			PlatformController.instance.isModifiablePlatforms = false;
-			isChangedPlatforms = true;
-		}
+
+		//	FEATURE
+		// if(PlatformController.instance.isModifiablePlatforms)
+		// {
+		// 	platforms = PlatformController.instance.endPlatforms;
+		// 	AppendPlatforms(platforms, false);
+		// 	PlatformController.instance.isModifiablePlatforms = false;
+		// 	isChangedPlatforms = true;
+		// }
 
 	}
 

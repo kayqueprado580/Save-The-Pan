@@ -271,7 +271,7 @@ GameObject:
   - component: {fileID: 331887651}
   m_Layer: 3
   m_Name: Platform A
-  m_TagString: Untagged
+  m_TagString: Forest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

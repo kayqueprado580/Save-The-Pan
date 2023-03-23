@@ -67,6 +67,10 @@ public class Player : MonoBehaviour
 		if(!isJumping)
 		{
 			isJumping = true;
+			
+			if(isPressedBtn)
+			UIController.instance.PressBtnJump();
+
 			Jump();
 		}
 	}
@@ -82,6 +86,7 @@ public class Player : MonoBehaviour
 		isPressedBtn = false;
 		counterJump = counterJumpRef;
 		CutJump();
+		UIController.instance.DepressBtnJump();
 	}
 
 	private void Jump()

@@ -7,12 +7,28 @@ public class Menu : MonoBehaviour
 {
 	void Start()
 	{
-		Time.timeScale = 0;
+		GameController.instance.PauseGame();
 	}
 
 	public void RestartGame()
 	{
 		SceneManager.LoadScene(1);
-		Time.timeScale = 1;
+		GameController.instance.ResumeGame();
+	}
+
+	public void ResumeBtn()
+	{
+		GameController.instance.ResumeGame();
+		UIController.instance.PauseGameFade(false);
+	}
+
+	public void QuitGameBtn()
+	{
+		GameController.instance.QuitGame();
+	}
+
+	public void BackMenu()
+	{
+		SceneManager.LoadScene(0);
 	}
 }

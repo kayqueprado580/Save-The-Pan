@@ -50,6 +50,7 @@ public class GameController : MonoBehaviour
 		QuitGame();
 
 		ManagerHighScore();
+		ManagerInputForPauseOrQuitGame();
 	}
 
 	public bool GetDistanceCameraAndPlayer()
@@ -119,6 +120,16 @@ public class GameController : MonoBehaviour
 		PlayerPrefs.Save();
 	}
 
+	private void ManagerInputForPauseOrQuitGame()
+	{
+		if(Input.GetKeyDown(KeyCode.Escape))
+		QuitGame();
+		
+
+		if(Input.GetKeyDown(KeyCode.Menu) || Input.GetKeyDown(KeyCode.Pause))
+		FadePauseMenu();
+	}
+
 	private void ManagerHighScore()
 	{
 		int scoreAux = (int)score;
@@ -128,5 +139,11 @@ public class GameController : MonoBehaviour
 		{
 			UIController.instance.UpdateHighScore(scoreAux);
 		}
+	}
+
+	private void FadePauseMenu()
+	{
+		PauseGame();
+		UIController.instance.PauseGameFade(true);
 	}
 }

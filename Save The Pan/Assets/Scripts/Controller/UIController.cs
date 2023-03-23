@@ -23,6 +23,9 @@ public class UIController : MonoBehaviour
 	[Header("Game Over")]
 	[SerializeField] private GameObject panelGameover;
 
+	[Header("Resume Game")]
+	[SerializeField] private GameObject panelPauseGame;
+
 	[Header("Manager Buttons Mobile")]
 	[SerializeField] private GameObject btnMobile;
 	[SerializeField] private GameObject btnJump;
@@ -33,6 +36,7 @@ public class UIController : MonoBehaviour
 	{
 		instance = this;
 		GameOverTrigger(false);
+		PauseGameFade(false);
 
 		if(GameController.MOBILE)
 		btnMobile.SetActive(true);
@@ -55,6 +59,11 @@ public class UIController : MonoBehaviour
 	public void GameOverTrigger(bool flag)
 	{
 		panelGameover.SetActive(flag);
+	}
+
+	public void PauseGameFade(bool flag)
+	{
+		panelPauseGame.SetActive(flag);
 	}
 
 	public void UpdateHighScore(int score)

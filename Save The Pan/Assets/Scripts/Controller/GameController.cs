@@ -56,9 +56,12 @@ public class GameController : MonoBehaviour
 
 	void OnApplicationPause(bool pauseStatus)
 	{
-		int scene = GetIndexSceneActive();
-		if(!PlayerController.instance.isGameOver && pauseStatus && scene == 1)
-		FadePauseMenu();
+		bool gameOver = UIController.instance.GetActiveSelfGameOver();
+		if(!gameOver)
+		{
+			if(pauseStatus)
+			FadePauseMenu();
+		}
 	}
 
 	public bool GetDistanceCameraAndPlayer()
@@ -108,17 +111,10 @@ public class GameController : MonoBehaviour
 
 	public void QuitGame()
 	{
-		// if(DEVELOPMENT)
-		// UnityEditor.EditorApplication.isPlaying = false;
-
-		// if(!DEVELOPMENT)
-		// Application.Quit();
-
-		#if UNITY_STANDALONE
-		Application.Quit();
-    #endif
     #if UNITY_EDITOR
 		UnityEditor.EditorApplication.isPlaying = false;
+    #else
+		Application.Quit();
     #endif
 	}
 

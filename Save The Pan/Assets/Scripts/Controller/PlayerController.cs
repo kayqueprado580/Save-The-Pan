@@ -103,6 +103,7 @@ public class PlayerController : MonoBehaviour
 
 	public void GameOverPlayer()
 	{
+		isGameOver = true;
 		GameController.instance.PauseGame();
 		UIController.instance.GameOverTrigger(true);
 		cameraShaker.StopShaking();

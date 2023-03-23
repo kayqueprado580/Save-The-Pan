@@ -7,28 +7,55 @@ public class Menu : MonoBehaviour
 {
 	void Start()
 	{
-		GameController.instance.PauseGame();
+		PauseGameMenu();
+	}
+
+	void Update()
+	{
+		if(Input.GetKeyDown(KeyCode.Escape))
+		{
+			QuitGameMenu();
+		}
 	}
 
 	public void RestartGame()
 	{
 		SceneManager.LoadScene(1);
-		GameController.instance.ResumeGame();
+		ResumeGameMenu();
 	}
 
 	public void ResumeBtn()
 	{
-		GameController.instance.ResumeGame();
+		ResumeGameMenu();
 		UIController.instance.PauseGameFade(false);
 	}
 
 	public void QuitGameBtn()
 	{
-		GameController.instance.QuitGame();
+		QuitGameMenu();
 	}
 
 	public void BackMenu()
 	{
 		SceneManager.LoadScene(0);
+	}
+
+	private void PauseGameMenu()
+	{
+		Time.timeScale = 0;
+	}
+
+	private void ResumeGameMenu()
+	{
+		Time.timeScale = 1;
+	}
+
+	private void QuitGameMenu()
+	{
+    #if UNITY_EDITOR
+		UnityEditor.EditorApplication.isPlaying = false;
+    #else
+		Application.Quit();
+    #endif
 	}
 }

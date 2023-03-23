@@ -56,6 +56,15 @@ public class UIController : MonoBehaviour
 		MechanicHearts();
 	}
 
+	public bool GetActiveSelfGameOver()
+	{
+		bool flag = false;
+		if (panelGameover.activeSelf) {
+			flag = true;
+		}
+		return flag;
+	}
+
 	public void GameOverTrigger(bool flag)
 	{
 		panelGameover.SetActive(flag);

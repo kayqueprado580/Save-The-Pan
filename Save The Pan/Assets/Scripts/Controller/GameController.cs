@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
@@ -51,6 +52,13 @@ public class GameController : MonoBehaviour
 
 		ManagerHighScore();
 		ManagerInputForPauseOrQuitGame();
+	}
+
+	void OnApplicationPause(bool pauseStatus)
+	{
+		int scene = GetIndexSceneActive();
+		if(!PlayerController.instance.isGameOver && pauseStatus && scene == 1)
+		FadePauseMenu();
 	}
 
 	public bool GetDistanceCameraAndPlayer()
@@ -118,6 +126,12 @@ public class GameController : MonoBehaviour
 	{
 		PlayerPrefs.SetInt("highscore", highscore);
 		PlayerPrefs.Save();
+	}
+
+	public int GetIndexSceneActive()
+	{
+		int sceneIndex = SceneManager.GetActiveScene().buildIndex;
+		return sceneIndex;
 	}
 
 	private void ManagerInputForPauseOrQuitGame()

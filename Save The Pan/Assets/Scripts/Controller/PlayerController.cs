@@ -108,9 +108,16 @@ public class PlayerController : MonoBehaviour
 		cameraShaker.StopShaking();
 		cameraShaker.shakeMagnitude = 0f;
 
-		if((int)GameController.instance.score > GameController.instance.highscore)
+		int score = (int)GameController.instance.score;
+		int highscore = PlayerPrefs.GetInt("highscore");
+
+		if(score > highscore)
 		{
-			PlayerPrefs.SetInt("highscore", (int)GameController.instance.score);
+			GameController.instance.SaveHighScore(score);
+		}
+		else
+		{
+			GameController.instance.SaveHighScore(highscore);
 		}
 	}
 

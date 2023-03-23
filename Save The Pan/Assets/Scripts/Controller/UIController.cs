@@ -34,11 +34,11 @@ public class UIController : MonoBehaviour
 		instance = this;
 		GameOverTrigger(false);
 
-		// if(GameController.MOBILE)
-		// btnMobile.SetActive(true);
+		if(GameController.MOBILE)
+		btnMobile.SetActive(true);
 
-		// if(GameController.DEVELOPMENT)
-		// btnMobile.SetActive(false);
+		if(GameController.DEVELOPMENT)
+		btnMobile.SetActive(false);
 	}
 
 	void Start()

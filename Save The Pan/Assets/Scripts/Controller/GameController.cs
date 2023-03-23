@@ -49,11 +49,7 @@ public class GameController : MonoBehaviour
 		if(Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Menu))
 		QuitGame();
 
-		// if((int)score > highscore)
-		// {
-		// 	PlayerPrefs.SetInt("highscore", (int)score);
-		// 	UIController.instance.UpdateHighScore((int)score);
-		// }
+		ManagerHighScore();
 	}
 
 	public bool GetDistanceCameraAndPlayer()
@@ -115,5 +111,22 @@ public class GameController : MonoBehaviour
     #if UNITY_EDITOR
 		UnityEditor.EditorApplication.isPlaying = false;
     #endif
+	}
+
+	public void SaveHighScore(int highscore)
+	{
+		PlayerPrefs.SetInt("highscore", highscore);
+		PlayerPrefs.Save();
+	}
+
+	private void ManagerHighScore()
+	{
+		int scoreAux = (int)score;
+		highscore = PlayerPrefs.GetInt("highscore");
+
+		if(scoreAux > highscore)
+		{
+			UIController.instance.UpdateHighScore(scoreAux);
+		}
 	}
 }
